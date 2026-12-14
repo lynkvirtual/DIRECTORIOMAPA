@@ -316,6 +316,40 @@ footer a:hover{text-decoration:underline}
 .biz-card.paid{border-color:color-mix(in srgb,var(--red) 38%,var(--line))}
 .plan-badge{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;vertical-align:2px;margin-left:5px}
 .plan-badge.premium{background:var(--red);color:#fff}
+
+/* Pedir a domicilio */
+.delivery-strip{margin-top:12px;background:linear-gradient(120deg,#160302,#3d0503 60%,#7f1d1d);color:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.delivery-strip h3{margin:0;font-size:19px;letter-spacing:-.02em}.delivery-strip p{margin:4px 0 0;color:#ffe1df;font-size:13.5px;max-width:560px;line-height:1.45}
+.delivery-strip .btn{background:#fff;color:#b91c1c;flex:none}
+.order-module{margin-top:20px;border:1.5px solid var(--line2);border-radius:18px;padding:16px;background:var(--bg2)}
+.order-module h3{margin:0;font-size:21px;letter-spacing:-.02em}
+.order-sub{margin:6px 0 0;color:var(--ink2);font-size:13.5px;line-height:1.5}
+.order-badge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.menu-sec{margin:16px 0 6px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.menu-item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.menu-item:first-of-type{border-top:0}
+.menu-info{flex:1;min-width:0}.menu-info strong{display:block;font-size:15px;line-height:1.3}
+.menu-info span{display:block;color:var(--ink2);font-size:13px;margin-top:2px;line-height:1.4}
+.menu-price{font-weight:900;font-size:15px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:38px;height:38px;min-height:38px;border-radius:50%;border:1.5px solid var(--line2);background:var(--surface);color:var(--ink);font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center}
+.qty button.plus{background:var(--red);border-color:var(--red);color:#fff}
+.qty output{min-width:20px;text-align:center;font-weight:900;font-size:15px}
+.item-note{width:100%;margin-top:7px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:9px 11px;font:inherit;font-size:14px;min-height:40px}
+.cart-box{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:14px}
+.cart-line{display:flex;justify-content:space-between;gap:12px;padding:3px 0;color:var(--ink2)}
+.cart-total{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:8px;padding-top:9px;font-weight:900;font-size:16px;color:var(--ink)}
+.cart-empty{color:var(--muted);margin:0}
+.order-form{display:grid;gap:10px;margin-top:14px}
+.order-form label{display:grid;gap:5px;font-size:13px;font-weight:800;color:var(--ink)}
+.order-form input,.order-form select,.order-form textarea{border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink);padding:11px 12px;font:inherit;font-size:16px;min-height:48px;width:100%}
+.order-form textarea{min-height:76px;resize:vertical}
+.order-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.order-2col{grid-template-columns:1fr}}
+.order-send{width:100%;min-height:54px;font-size:16px;margin-top:4px}
+.order-error{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700}
+.order-error.show{display:block}
+.order-legal{margin:10px 0 0;color:var(--muted);font-size:12.5px;line-height:1.5;text-align:center}
 </style>
 </head>
 <body>
@@ -370,6 +404,10 @@ footer a:hover{text-decoration:underline}
 <button class="cat-card" type="button" data-category="belleza" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 9.5 20 19M8.5 14.5 20 5"/></svg></span><span class="cat-name">Belleza</span><span class="cat-tag">Salones, barberías y spa</span><span class="cat-count" data-cat-count="belleza">0 negocios</span></button>
 <button class="cat-card" type="button" data-category="turismo" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-4 1 2-5 4-1Z"/></svg></span><span class="cat-name">Turismo</span><span class="cat-tag">Tours, lanchas y experiencias</span><span class="cat-count" data-cat-count="turismo">0 negocios</span></button>
 <button class="cat-card" type="button" data-category="comercios" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 6l2-3h14l2 3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9 20v-6h6v6"/></svg></span><span class="cat-name">Comercios</span><span class="cat-tag">Tiendas y negocios locales</span><span class="cat-count" data-cat-count="comercios">0 negocios</span></button>
+  </div>
+  <div class="delivery-strip">
+    <div><h3>Pedir a domicilio, directo al negocio</h3><p>Abre un restaurante, elige del menú y el pedido llega por WhatsApp al propietario con todo estructurado. LYNK no administra ni cobra: pagas directo al negocio, sin comisiones de plataforma.</p></div>
+    <button class="btn" type="button" id="demoOrderBtn">Ver cómo funciona · EJEMPLO</button>
   </div>
 </section>
   <!-- HERO -->
@@ -618,6 +656,28 @@ footer a:hover{text-decoration:underline}
       <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span><strong>Categoría</strong><br><span id="sheetCat2">Comercios — abarrotes y artículos de primera necesidad</span></span></div>
       <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span><strong>Calificación</strong><br>5.0 — basada en 1 reseña verificada</span></div>
     </div>
+    <section class="order-module" id="orderModule" hidden aria-label="Pedir a domicilio">
+      <span class="order-badge" id="orderBadge" hidden>EJEMPLO — no es un negocio real</span>
+      <h3>Pedir a domicilio</h3>
+      <p class="order-sub">Elige del menú, deja tus datos y el pedido llega por <strong>WhatsApp directo al propietario</strong>. LYNK no cobra ni administra el pedido: el pago es directo con el negocio.</p>
+      <div id="menuList"></div>
+      <div class="cart-box" id="cartBox" aria-live="polite"></div>
+      <form class="order-form" id="orderForm" novalidate>
+        <div id="manualWrap" hidden><label>Tu pedido<textarea id="ordManual" placeholder="Ej. 2 tacos al pastor sin cebolla, 1 agua de jamaica"></textarea></label></div>
+        <label>Tu nombre *<input id="ordName" type="text" autocomplete="name" placeholder="Nombre de quien recibe"></label>
+        <div class="order-2col">
+          <label>Entrega<select id="ordMode"><option value="A domicilio">A domicilio</option><option value="Recoger en el negocio">Recoger en el negocio</option></select></label>
+          <label>Pago directo al negocio<select id="ordPay"><option value="Efectivo al entregar">Efectivo al entregar</option><option value="Transferencia al negocio">Transferencia al negocio</option><option value="Tarjeta al entregar">Tarjeta al entregar</option><option value="Por acordar con el negocio">Por acordar con el negocio</option></select></label>
+        </div>
+        <label id="ordAddrWrap">Dirección de entrega *<input id="ordAddr" type="text" autocomplete="street-address" placeholder="Calle, número y colonia"></label>
+        <label>Referencia<input id="ordRef" type="text" placeholder="Entre calles, color de casa, punto conocido"></label>
+        <label>Teléfono (opcional)<input id="ordTel" type="tel" autocomplete="tel" placeholder="Para que el negocio te confirme"></label>
+        <label>Notas del pedido<input id="ordNotes" type="text" placeholder="Ej. sin picante, tocar el timbre"></label>
+        <div class="order-error" id="orderError" role="alert"></div>
+        <button class="btn btn-red order-send" type="submit" id="orderSendBtn">Enviar pedido por WhatsApp al negocio</button>
+        <p class="order-legal">El negocio confirma disponibilidad, costo de envío y tiempo. Total estimado sin envío salvo que se indique.</p>
+      </form>
+    </section>
     <div class="note-box">Este negocio aparece hoy con ficha básica en el mapa. Con Perfil Plus, Micrositio Pro o Premium puede sumar logo, galería, redes sociales, QR y contacto directo.</div>
     <div class="sheet-actions">
       <a class="btn btn-dark" id="directionsBtn" href="#" target="_blank" rel="noopener">Cómo llegar</a>
@@ -641,7 +701,7 @@ footer a:hover{text-decoration:underline}
   var cityNames={ixtapa:'Ixtapa-Zihuatanejo',lazaro:'Lázaro Cárdenas',acapulco:'Acapulco'};
 
   var brandLogo=document.querySelector('.brand-logo');
-  if(brandLogo){document.getElementById('coverLogo').src=brandLogo.src;document.getElementById('watermarkLogo').src=brandLogo.src;}
+  if(brandLogo){var _cl=document.getElementById('coverLogo');if(_cl)_cl.src=brandLogo.src;var _wm=document.getElementById('watermarkLogo');if(_wm)_wm.src=brandLogo.src;}
   document.querySelectorAll('[data-cover-city]').forEach(function(b){b.addEventListener('click',function(){setCity(b.getAttribute('data-cover-city'));document.getElementById('categorias').scrollIntoView({behavior:'smooth'});});});
   var bizGrid=document.getElementById('bizGrid'), emptyState=document.getElementById('emptyState'),
       cityEmpty=document.getElementById('cityEmpty'), resultsTitle=document.getElementById('resultsTitle'),
@@ -694,6 +754,114 @@ footer a:hover{text-decoration:underline}
   function waLink(b){var n=String(b.wa||b.tel||'').replace(/\D/g,''); if(n.length===10)n='52'+n; if(n.length<12)n=WA; return 'https://wa.me/'+n+'?text='+encodeURIComponent('Hola, quiero información de '+b.nombre+' en LYNK');}
   function imgSrc(b){return b.logo||b.foto||(Array.isArray(b.galeria)&&b.galeria[0])||'';}
 
+
+  function waNumber(b){var n=String((b&& (b.wa||b.tel))||'').replace(/\D/g,''); if(n.length===10)n='52'+n; return n.length>=12?n:WA;}
+  // ---- Pedir a domicilio: menú desde Supabase (menu_items o JSON en businesses.menu), pedido por WhatsApp al propietario. LYNK no cobra ni administra.
+  var currentBiz=null, cart={}, currentMenu=[];
+  function money(n){return '$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:0,maximumFractionDigits:2});}
+  function normItem(it){
+    if(!it||typeof it!=='object') return null;
+    var nombre=it.nombre||it.name||it.titulo||it.producto||'';
+    if(!nombre||it.disponible===false||it.activo===false) return null;
+    var precio=parseFloat(String(it.precio!=null?it.precio:(it.price!=null?it.price:'')).replace(/[^0-9.]/g,''));
+    return {nombre:String(nombre),precio:isNaN(precio)?null:precio,desc:String(it.descripcion||it.desc||it.description||''),seccion:String(it.seccion||it.categoria||it.category||'Menú')};
+  }
+  function parseMenu(b){
+    var raw=b.menu_items||b.menu_json||null, items=[];
+    if(Array.isArray(raw)) items=raw.map(normItem).filter(Boolean);
+    if(!items.length&&typeof b.menu==='string'&&b.menu.trim()){
+      var t=b.menu.trim();
+      if(t.charAt(0)==='['||t.charAt(0)==='{'){
+        try{var j=JSON.parse(t); var arr=Array.isArray(j)?j:(j.items||j.menu||j.productos||[]);
+          if(!arr.length&&j.secciones) j.secciones.forEach(function(sec){(sec.items||sec.productos||[]).forEach(function(it){it.seccion=it.seccion||sec.nombre||sec.titulo;arr.push(it);});});
+          items=arr.map(normItem).filter(Boolean);
+        }catch(e){}
+      }
+    }
+    var url=(typeof b.menu==='string'&&/^https?:\/\//i.test(b.menu.trim()))?b.menu.trim():'';
+    return {items:items,url:url};
+  }
+  function isFood(b){
+    if(!b) return false;
+    var m=parseMenu(b);
+    return m.items.length>0||!!m.url||matchesCategory(b,'comida-domicilio')||matchesCategory(b,'comida-llevar')||matchesCategory(b,'restaurantes')||matchesCategory(b,'taquerias');
+  }
+  function deliveryFee(b){var f=parseFloat(String((b&&(b.costo_envio!=null?b.costo_envio:(b.envio!=null?b.envio:b.delivery_fee)))||'').replace(/[^0-9.]/g,''));return isNaN(f)?null:f;}
+  function renderCart(){
+    var box=document.getElementById('cartBox'); if(!box) return;
+    var lines=[],total=0,hasPrice=false;
+    currentMenu.forEach(function(it,i){var q=cart[i]||0; if(!q)return;
+      var sub=it.precio!=null?it.precio*q:null; if(sub!=null){total+=sub;hasPrice=true;}
+      lines.push('<div class="cart-line"><span>'+q+' × '+esc(it.nombre)+'</span><span>'+(sub!=null?money(sub):'precio por confirmar')+'</span></div>');});
+    if(!lines.length){box.innerHTML='<p class="cart-empty">Tu pedido está vacío. Toca + en el menú para agregar.</p>';return;}
+    var fee=deliveryFee(currentBiz);
+    box.innerHTML=lines.join('')
+      +(fee!=null?'<div class="cart-line"><span>Envío</span><span>'+(fee===0?'Gratis':money(fee))+'</span></div>':'')
+      +'<div class="cart-total"><span>Total estimado</span><span>'+(hasPrice?money(total+(fee||0)):'Por confirmar')+'</span></div>'
+      +'<p class="cart-empty" style="margin-top:6px">'+(fee!=null?'El negocio confirma el total final.':'Sin costo de envío: el negocio lo confirma por WhatsApp.')+'</p>';
+  }
+  function renderOrder(b){
+    currentBiz=b; cart={};
+    var mod=document.getElementById('orderModule'); if(!mod) return;
+    if(!isFood(b)){mod.hidden=true;currentMenu=[];return;}
+    mod.hidden=false;
+    document.getElementById('orderBadge').hidden=!b.demo;
+    var parsed=parseMenu(b); currentMenu=parsed.items;
+    var list=document.getElementById('menuList'), html='', lastSec='';
+    if(parsed.url) html+='<p style="margin:14px 0 4px"><a class="btn btn-ghost btn-sm" href="'+esc(parsed.url)+'" target="_blank" rel="noopener">Ver menú del negocio</a></p>';
+    currentMenu.forEach(function(it,i){
+      if(it.seccion!==lastSec){html+='<div class="menu-sec">'+esc(it.seccion)+'</div>';lastSec=it.seccion;}
+      html+='<div class="menu-item"><div class="menu-info"><strong>'+esc(it.nombre)+'</strong>'
+        +(it.desc?'<span>'+esc(it.desc)+'</span>':'')
+        +'<input class="item-note" data-note="'+i+'" type="text" placeholder="Nota: sin cebolla, bien cocido…" aria-label="Nota para '+esc(it.nombre)+'"></div>'
+        +'<div class="menu-price">'+(it.precio!=null?money(it.precio):'')+'</div>'
+        +'<div class="qty"><button type="button" data-dec="'+i+'" aria-label="Quitar uno">−</button><output id="qty-'+i+'">0</output><button type="button" class="plus" data-inc="'+i+'" aria-label="Agregar uno">+</button></div></div>';
+    });
+    if(!currentMenu.length&&!parsed.url) html+='<p class="order-sub" style="margin-top:12px">Este negocio aún no carga su menú en LYNK. Escribe tu pedido y le llega igual por WhatsApp.</p>';
+    list.innerHTML=html;
+    document.getElementById('manualWrap').hidden=currentMenu.length>0;
+    list.querySelectorAll('[data-inc]').forEach(function(btn){btn.addEventListener('click',function(){var i=btn.getAttribute('data-inc');cart[i]=(cart[i]||0)+1;document.getElementById('qty-'+i).textContent=cart[i];renderCart();});});
+    list.querySelectorAll('[data-dec]').forEach(function(btn){btn.addEventListener('click',function(){var i=btn.getAttribute('data-dec');cart[i]=Math.max(0,(cart[i]||0)-1);document.getElementById('qty-'+i).textContent=cart[i];renderCart();});});
+    renderCart();
+  }
+  function orderError(msg){var e=document.getElementById('orderError');e.textContent=msg;e.classList.toggle('show',!!msg);if(msg)e.scrollIntoView({behavior:'smooth',block:'center'});}
+  document.getElementById('ordMode').addEventListener('change',function(e){
+    document.getElementById('ordAddrWrap').style.display=e.target.value==='A domicilio'?'grid':'none';
+  });
+  document.getElementById('orderForm').addEventListener('submit',function(e){
+    e.preventDefault(); orderError('');
+    var b=currentBiz; if(!b) return;
+    var name=document.getElementById('ordName').value.trim(),
+        mode=document.getElementById('ordMode').value,
+        addrV=document.getElementById('ordAddr').value.trim(),
+        ref=document.getElementById('ordRef').value.trim(),
+        tel=document.getElementById('ordTel').value.trim(),
+        notes=document.getElementById('ordNotes').value.trim(),
+        manual=document.getElementById('ordManual').value.trim();
+    var lines=[],total=0,hasPrice=false;
+    currentMenu.forEach(function(it,i){var q=cart[i]||0; if(!q)return;
+      var noteEl=document.querySelector('[data-note="'+i+'"]'), note=noteEl?noteEl.value.trim():'';
+      var sub=it.precio!=null?it.precio*q:null; if(sub!=null){total+=sub;hasPrice=true;}
+      lines.push(q+' × '+it.nombre+(sub!=null?' — '+money(sub):'')+(note?'\n   Nota: '+note:''));});
+    if(!lines.length&&manual) lines.push(manual);
+    if(!lines.length){orderError('Agrega al menos un producto del menú o escribe tu pedido.');return;}
+    if(!name){orderError('Escribe tu nombre para que el negocio sepa quién recibe.');return;}
+    if(mode==='A domicilio'&&!addrV){orderError('Escribe la dirección de entrega.');return;}
+    var fee=deliveryFee(b);
+    var msg=(b.demo?'EJEMPLO — ':'')+'PEDIDO LYNK — '+b.nombre+'\n——————————\n'+lines.join('\n')
+      +(hasPrice?'\n——————————\nTotal estimado: '+money(total+(fee||0))+(fee!=null?(fee===0?' (envío gratis)':' (incluye envío '+money(fee)+')'):' (sin envío, por confirmar)'):'')
+      +'\n——————————\nNombre: '+name+'\nEntrega: '+mode
+      +(mode==='A domicilio'?'\nDirección: '+addrV+(ref?'\nReferencia: '+ref:''):'')
+      +(tel?'\nTeléfono: '+tel:'')+'\nPago: '+document.getElementById('ordPay').value
+      +(notes?'\nNotas: '+notes:'')
+      +'\n\nPedido desde lynk.directory. LYNK no cobra: pago directo al negocio. Por favor confirmen disponibilidad, envío y tiempo.';
+    window.open('https://wa.me/'+waNumber(b)+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+  var DEMO_BIZ={nombre:'EJEMPLO — Taquería de muestra',slug:'ejemplo-taqueria',demo:true,categoria_nombre:'Restaurantes',ciudad:'zihuatanejo',plan:'gratis',desc_corta:'EJEMPLO de cómo se ve un restaurante con menú y pedidos en LYNK. No es un negocio real.',dir:'Dirección de ejemplo',zona:'Ejemplo',lat:17.67013,lng:-101.591846,abre:'12:00',cierra:'23:00',wa:WA,
+    menu_items:[{seccion:'Tacos',nombre:'Taco al pastor (ejemplo)',precio:25,descripcion:'Con piña, cebolla y cilantro'},{seccion:'Tacos',nombre:'Taco de bistec (ejemplo)',precio:30,descripcion:''},{seccion:'Para acompañar',nombre:'Agua fresca 1L (ejemplo)',precio:45,descripcion:'Jamaica u horchata'},{seccion:'Para acompañar',nombre:'Quesadilla (ejemplo)',precio:40,descripcion:'Queso Oaxaca'}]};
+  var demoBtn=document.getElementById('demoOrderBtn');
+  if(demoBtn) demoBtn.addEventListener('click',function(){openSheet(DEMO_BIZ);});
+
   var map=null, markers=[], clusterGroup=null;
   function initMap(){
     if(!window.L){ return; }
@@ -726,7 +894,7 @@ footer a:hover{text-decoration:underline}
       +'<span class="biz-body"><span class="biz-top" style="display:flex"><span style="min-width:0"><h3>'+esc(b.nombre)+(planScore(b)>=1?'<span class="plan-badge'+(isPremium(b)?' premium':'')+'">'+planLabel(b)+'</span>':'')+'</h3><div class="biz-cat">'+esc(b.categoria_nombre||'Negocio')+(b.zona?' · '+esc(b.zona):'')+'</div></span></span>'
       +'<p class="biz-desc">'+esc(b.desc_corta||b.descripcion||'')+'</p>'
       +'<span class="biz-meta" style="display:flex"><div>'+esc(hours(b))+'</div><div>'+esc(b.zona||addr(b))+'</div></span>'
-      +'<span class="biz-actions" style="display:flex"><span class="btn btn-dark btn-sm" style="flex:1">Ver ficha</span><a class="btn btn-red btn-sm" href="'+waLink(b)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">WhatsApp</a></span></span></article>';
+      +'<span class="biz-actions" style="display:flex"><span class="btn btn-dark btn-sm" style="flex:1">'+(isFood(b)?'Ver menú y pedir':'Ver ficha')+'</span><a class="btn btn-red btn-sm" href="'+waLink(b)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">WhatsApp</a></span></span></article>';
   }
   function inCity(){return businesses.filter(function(b){return citySlug(b.ciudad)===currentCity;});}
   function visible(){
@@ -820,6 +988,7 @@ footer a:hover{text-decoration:underline}
     document.getElementById('sheetHours').textContent=hours(b)+' todos los días';
     document.getElementById('sheetHours2').textContent='Lunes a domingo · '+hours(b);
     document.getElementById('directionsBtn').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(b.nombre+', '+addr(b)+', '+cityNames[citySlug(b.ciudad)]+', Guerrero');
+    renderOrder(b);
     sheet.classList.add('open'); backdrop.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   }
   function closeSheet(){sheet.classList.remove('open');backdrop.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';}
@@ -846,11 +1015,16 @@ footer a:hover{text-decoration:underline}
     var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
     Promise.all([
       sb.from('businesses').select('*').eq('estado','activo').order('destacado',{ascending:false}),
-      sb.from('categories').select('id,nombre')
+      sb.from('categories').select('id,nombre'),
+      sb.from('menu_items').select('*')
     ]).then(function(res){
       if(res[0].error||!res[0].data||!res[0].data.length) return;
       var cats={}; (res[1].data||[]).forEach(function(c){cats[c.id]=c.nombre;});
-      businesses=res[0].data.map(function(b){ b.categoria_nombre=cats[b.categoria]||''; return fixCat(b); });
+      var menuRows=(res[2]&&!res[2].error&&res[2].data)?res[2].data:[];
+      businesses=res[0].data.map(function(b){ b.categoria_nombre=cats[b.categoria]||'';
+        var mine=menuRows.filter(function(r){return String(r.business_id||'')===String(b.id)||String(r.business_slug||r.slug||'')===String(b.slug||'');});
+        if(mine.length) b.menu_items=mine;
+        return fixCat(b); });
       applyState();
     }).catch(function(){ /* queda fallback verificado */ });
   }
