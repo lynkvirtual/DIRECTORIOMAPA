@@ -319,6 +319,23 @@ footer a:hover{text-decoration:underline}
 .cat-name{font-weight:900;line-height:1.12;letter-spacing:-.01em}
 .cat-tag{font-size:11.5px;line-height:1.3;color:var(--muted)}
 .cat-count{align-self:flex-start;margin-top:auto;background:var(--chip);color:var(--ink2);border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800}
+.home-services{margin-top:22px;border:1.5px solid var(--line2);border-radius:20px;padding:18px;background:linear-gradient(145deg,var(--surface),var(--bg2))}
+.home-services-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:13px}
+.home-services-kicker{color:var(--red);font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.home-services h2{margin:3px 0 0;font-size:clamp(24px,4vw,34px);line-height:1.05;letter-spacing:-.03em}
+.home-services-head p{margin:7px 0 0;color:var(--ink2);max-width:650px;line-height:1.45}
+.home-services-note{font-size:12.5px;font-weight:800;color:var(--muted);max-width:250px}
+.home-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:680px){.home-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){.home-service-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.home-service-card.all{grid-column:span 2}}
+.home-service-card{text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:15px;padding:12px;cursor:pointer;font:inherit;min-height:104px;display:flex;flex-direction:column;gap:6px}
+.home-service-card:hover{border-color:var(--red);transform:translateY(-1px)}
+.home-service-card[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.home-service-card.all{background:linear-gradient(125deg,#111,#3d0503 65%,#e10600);color:#fff;border-color:#7f1d1d}
+.home-service-card.all[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.home-service-card .cat-name{font-size:14.5px}
+.home-service-card .cat-tag{font-size:11px}
+.home-service-card[aria-pressed="true"] .cat-tag{color:inherit;opacity:.78}
 .biz-thumb img.logo{object-fit:contain;background:#fff;padding:7px}
 .biz-card.paid{border-color:color-mix(in srgb,var(--red) 38%,var(--line))}
 .plan-badge{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;vertical-align:2px;margin-left:5px}
@@ -416,6 +433,25 @@ footer a:hover{text-decoration:underline}
     <div><h3>Pedir a domicilio, directo al negocio</h3><p>Abre un restaurante, elige del menú y el pedido llega por WhatsApp al propietario con todo estructurado. LYNK no administra ni cobra: pagas directo al negocio, sin comisiones de plataforma.</p></div>
     <button class="btn" type="button" id="demoOrderBtn">Ver cómo funciona · EJEMPLO</button>
   </div>
+  <div class="home-services" id="servicios-domicilio" aria-label="Servicios a domicilio en tu casa">
+    <div class="home-services-head">
+      <div><div class="home-services-kicker">Van hasta donde estás</div><h2>Servicios a domicilio en tu casa</h2><p>No solo comida: encuentra exactamente el servicio que necesitas y al negocio que trabaja a domicilio. Toca una opción y el mapa y el listado se filtran al instante.</p></div>
+      <div class="home-services-note">Solo aparecen negocios cuya ficha indica servicio a domicilio.</div>
+    </div>
+    <div class="home-service-grid" role="group" aria-label="Tipos de servicio a domicilio">
+<button class="home-service-card all" type="button" data-category="servicios-domicilio" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10M9 20v-6h6v6"/></svg></span><span class="cat-name">Todos a domicilio</span><span class="cat-tag">Negocios que van hasta tu casa</span><span class="cat-count" data-cat-count="servicios-domicilio">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-motos" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm14 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM5 14h6l3-7h4M11 14l4-7"/></svg></span><span class="cat-name">Taller de motos</span><span class="cat-tag">Diagnóstico y reparación en tu casa</span><span class="cat-count" data-cat-count="svc-motos">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-llantas" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 3v5M12 16v5M3 12h5M16 12h5"/></svg></span><span class="cat-name">Llantas y vulcanizadora</span><span class="cat-tag">Cambio y reparación donde estés</span><span class="cat-count" data-cat-count="svc-llantas">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-lavado-autos" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 6 8h12l2 8M4 16h16M6 20v-4M18 20v-4M7 12h10"/></svg></span><span class="cat-name">Lavado de autos</span><span class="cat-tag">Lavado y detallado a domicilio</span><span class="cat-count" data-cat-count="svc-lavado-autos">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-plomeria" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M6 8a4 4 0 1 0 4 4l7-7"/></svg></span><span class="cat-name">Plomería</span><span class="cat-tag">Fugas, tuberías y reparaciones</span><span class="cat-count" data-cat-count="svc-plomeria">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-electricidad" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span><span class="cat-name">Electricidad</span><span class="cat-tag">Electricista hasta tu domicilio</span><span class="cat-count" data-cat-count="svc-electricidad">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-limpieza" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M8 7h8l1 14H7L8 7ZM9 11h6"/></svg></span><span class="cat-name">Limpieza</span><span class="cat-tag">Casa, oficina y limpieza profunda</span><span class="cat-count" data-cat-count="svc-limpieza">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-cerrajeria" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15a5 5 0 1 1 5-5l7 7M15 10l2 2M18 13l2 2"/></svg></span><span class="cat-name">Cerrajería</span><span class="cat-tag">Aperturas y cambio de chapas</span><span class="cat-count" data-cat-count="svc-cerrajeria">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-veterinario" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></svg></span><span class="cat-name">Veterinario</span><span class="cat-tag">Atención de mascotas en casa</span><span class="cat-count" data-cat-count="svc-veterinario">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-estetica" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18M18 3v18M6 8c6 0 6 8 12 8M18 8c-6 0-6 8-12 8"/></svg></span><span class="cat-name">Estética y belleza</span><span class="cat-tag">Corte, uñas y arreglo personal</span><span class="cat-count" data-cat-count="svc-estetica">0 negocios</span></button>
+<button class="home-service-card " type="button" data-category="svc-hogar" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 7a4 4 0 0 1 5-5l-3 3 2 2 3-3a4 4 0 0 1-5 5L7 18a2 2 0 0 1-3-3l9-9"/></svg></span><span class="cat-name">Hogar y mantenimiento</span><span class="cat-tag">Clima, fumigación, pintura y más</span><span class="cat-count" data-cat-count="svc-hogar">0 negocios</span></button>
+    </div>
+  </div>
 </section>
   <!-- HERO -->
   <section class="hero">
@@ -423,7 +459,7 @@ footer a:hover{text-decoration:underline}
     <p>Directorio visual y ligero: abre rápido, incluso con poca señal. Elige categoría, toca un marcador y pide o contacta al negocio al instante.</p>
     <div class="meta-row">
       <span class="meta-pill"><span class="dot"></span> Mapa ligero — carga rápida</span>
-      <span class="meta-pill"><span class="dot red"></span> 1 negocio verificado</span>
+      <span class="meta-pill"><span class="dot red"></span> Negocios verificados</span>
       <span class="meta-pill">Ixtapa · Zihuatanejo · Guerrero</span>
     </div>
 
@@ -601,7 +637,7 @@ footer a:hover{text-decoration:underline}
       <p>Empezamos donde estamos: Ixtapa-Zihuatanejo. Cada ciudad tendrá su propio directorio, pensado para crecer sin que tengas que viajar a cada lugar.</p>
     </div>
     <div class="city-status">
-      <article class="cstat"><h3>Ixtapa-Zihuatanejo</h3><p>Guerrero · Zona Ixtapa, Zihuatanejo, El Hujal, La Puerta y alrededores.</p><span class="status-tag on">Activo · 1 negocio</span></article>
+      <article class="cstat"><h3>Ixtapa-Zihuatanejo</h3><p>Guerrero · Zona Ixtapa, Zihuatanejo, El Hujal, La Puerta y alrededores.</p><span class="status-tag on">Activo</span></article>
       <article class="cstat"><h3>Lázaro Cárdenas</h3><p>Michoacán · Directorio en preparación. Aún no hay negocios registrados.</p><span class="status-tag soon">Muy pronto</span></article>
       <article class="cstat"><h3>Acapulco</h3><p>Guerrero · Directorio en preparación. Aún no hay negocios registrados.</p><span class="status-tag soon">Muy pronto</span></article>
     </div>
@@ -708,7 +744,8 @@ footer a:hover{text-decoration:underline}
   var SUPABASE_URL='https://khwvkdzrigfenrwoxnht.supabase.co';
   var SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtod3ZrZHpyaWdmZW5yd294bmh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzODY5NDEsImV4cCI6MjEwNzk2Mjk0MX0.8pHbbzlDBHKqBUP0TRcBTskNV97pFqv5WgtwviEeXEI';
   // Fallback verificado: se muestra si Supabase/CDN no responde; se reemplaza con datos en vivo.
-  var businesses=[{nombre:'Minisuper Morrocoy',slug:'minisuper-morrocoy',categoria_nombre:'Comercios',ciudad:'zihuatanejo',plan:'gratis',destacado:true,desc_corta:'Minisuper, ventas de abarrotes artículos de primera necesidad.',dir:'Av. Paseo de los Viveros 100, Col. El Hujal',zona:'El Hujal',lat:17.67013,lng:-101.591846,abre:'09:00',cierra:'23:00'}];
+  var MOTORCYCLE_SPECIALIST={nombre:'Motorcycle Specialist',slug:'motorcycle-specialist',categoria_nombre:'Automotriz',ciudad:'zihuatanejo',plan:'gratis',destacado:false,desc_corta:'Diagnóstico, mantenimiento y reparación de motocicletas a domicilio.',descripcion:'Taller de motos a domicilio en Ixtapa-Zihuatanejo. Diagnóstico, mantenimiento preventivo y correctivo, frenos, suspensión, sistema eléctrico y transmisión.',dir:'Servicio a domicilio en Ixtapa-Zihuatanejo',zona:'Ixtapa-Zihuatanejo',wa:WA};
+  var businesses=[MOTORCYCLE_SPECIALIST,{nombre:'Minisuper Morrocoy',slug:'minisuper-morrocoy',categoria_nombre:'Comercios',ciudad:'zihuatanejo',plan:'gratis',destacado:true,desc_corta:'Minisuper, ventas de abarrotes artículos de primera necesidad.',dir:'Av. Paseo de los Viveros 100, Col. El Hujal',zona:'El Hujal',lat:17.67013,lng:-101.591846,abre:'09:00',cierra:'23:00'}];
   var currentCity='ixtapa', currentFilter='all', searchTerm='', PAGE_SIZE=24, shown=PAGE_SIZE;
   var cityNames={ixtapa:'Ixtapa-Zihuatanejo',lazaro:'Lázaro Cárdenas',acapulco:'Acapulco'};
 
@@ -736,7 +773,13 @@ footer a:hover{text-decoration:underline}
     {id:'farmacias-domicilio',label:'Farmacias a domicilio'},{id:'abarrotes',label:'Abarrotes'},
     {id:'motos-talleres',label:'Motos y talleres'},{id:'salud',label:'Salud'},{id:'hoteles',label:'Hoteles'},
     {id:'servicios-hogar',label:'Servicios para el hogar'},{id:'belleza',label:'Belleza'},
-    {id:'turismo',label:'Turismo'},{id:'comercios',label:'Comercios'}];
+    {id:'turismo',label:'Turismo'},{id:'comercios',label:'Comercios'},
+    {id:'servicios-domicilio',label:'Servicios a domicilio'},{id:'svc-motos',label:'Taller de motos a domicilio'},
+    {id:'svc-llantas',label:'Llantas a domicilio'},{id:'svc-lavado-autos',label:'Lavado de autos a domicilio'},
+    {id:'svc-plomeria',label:'Plomería a domicilio'},{id:'svc-electricidad',label:'Electricidad a domicilio'},
+    {id:'svc-limpieza',label:'Limpieza a domicilio'},{id:'svc-cerrajeria',label:'Cerrajería a domicilio'},
+    {id:'svc-veterinario',label:'Veterinario a domicilio'},{id:'svc-estetica',label:'Estética a domicilio'},
+    {id:'svc-hogar',label:'Hogar y mantenimiento a domicilio'}];
   function normText(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
   function bizText(b){return normText([b.nombre,b.categoria_nombre,b.desc_corta,b.descripcion,b.menu,b.otro,b.zona].join(' '));}
   function hasAny(t,words){return words.some(function(w){return t.indexOf(w)!==-1;});}
@@ -745,6 +788,8 @@ footer a:hover{text-decoration:underline}
     var t=bizText(b), base=catSlug(b.categoria_nombre||''), menu=!!String(b.menu||'').trim();
     var food=base==='restaurantes'||menu||hasAny(t,['comida','restaurante','taqueria','tacos','pizza','hamburguesa','mariscos','cocina','antojitos','tortas','sushi','pollo','carnitas','birria','pozole','menu']);
     var delivery=hasAny(t,['a domicilio','domicilio','delivery','reparto','entrega a','envio a','envios','llevamos']);
+    var home=hasAny(t,['a domicilio','en tu casa','en su casa','servicio movil','vamos a tu','vamos hasta','acudimos','llegamos a tu','atencion a domicilio','trabajamos a domicilio','servicio en tu domicilio']);
+    var homeService=home&&!food&&(base==='servicios'||base==='automotriz'||base==='salud'||base==='belleza'||base==='profesionales'||hasAny(t,['taller','mecanico','plomer','electricista','cerrajero','limpieza','veterinari','estetica','barberia','lavado de auto','vulcanizadora','fumigacion','aire acondicionado','jardineria','mantenimiento']));
     switch(id){
       case 'comida-domicilio': return delivery&&food;
       case 'comida-llevar': return menu||base==='restaurantes'||hasAny(t,['para llevar','take away','ordena y recoge','pick up','taqueria','tacos']);
@@ -758,6 +803,17 @@ footer a:hover{text-decoration:underline}
       case 'servicios-hogar': return hasAny(t,['plomer','electricista','cerrajero','limpieza','jardineria','albanil','pintor','fumigacion','aire acondicionado','servicios para el hogar','mantenimiento del hogar']);
       case 'belleza': return base==='belleza'||hasAny(t,['salon de belleza','barberia','estetica','unas','spa','peluqueria']);
       case 'turismo': return base==='turismo'||hasAny(t,['tour','tours','lancha','buceo','pesca deportiva','excursion','renta de yate']);
+      case 'servicios-domicilio': return homeService;
+      case 'svc-motos': return home&&hasAny(t,['moto','motocicleta','motorcycle']);
+      case 'svc-llantas': return home&&hasAny(t,['llanta','llantas','vulcanizadora','ponchadura','cambio de llanta']);
+      case 'svc-lavado-autos': return home&&hasAny(t,['lavado de auto','lavado de autos','lavado de carro','detallado automotriz','autolavado']);
+      case 'svc-plomeria': return home&&hasAny(t,['plomer','plomero','tuberia','fuga de agua','destape','drenaje']);
+      case 'svc-electricidad': return home&&hasAny(t,['electricista','electricidad','instalacion electrica','corto circuito','tablero electrico']);
+      case 'svc-limpieza': return home&&hasAny(t,['limpieza','limpieza profunda','aseo de casa','limpieza de oficina']);
+      case 'svc-cerrajeria': return home&&hasAny(t,['cerrajero','cerrajeria','apertura de puerta','cambio de chapa','chapas']);
+      case 'svc-veterinario': return home&&hasAny(t,['veterinari','mascota','perro','gato','vacunacion de mascotas']);
+      case 'svc-estetica': return home&&(base==='belleza'||hasAny(t,['estetica','barberia','peluqueria','corte de cabello','unas','manicure','pedicure','maquillaje','peinado','spa']));
+      case 'svc-hogar': return home&&hasAny(t,['aire acondicionado','fumigacion','jardineria','pintor','pintura','albanil','albanileria','mantenimiento del hogar','impermeabilizacion','carpinteria','herreria']);
       case 'comercios': return base==='comercios'||hasAny(t,['abarrotes','minisuper','mini super','tienda','ferreteria','papeleria','ropa','comercio']);
       default: return base===id;
     }
@@ -1037,6 +1093,7 @@ footer a:hover{text-decoration:underline}
         var mine=menuRows.filter(function(r){return String(r.business_id||'')===String(b.id)||String(r.business_slug||r.slug||'')===String(b.slug||'');});
         if(mine.length) b.menu_items=mine;
         return fixCat(b); });
+      if(!businesses.some(function(b){return b.slug==='motorcycle-specialist';})) businesses.push(MOTORCYCLE_SPECIALIST);
       applyState();
     }).catch(function(){ /* queda fallback verificado */ });
   }
