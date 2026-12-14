@@ -8,6 +8,7 @@
 <title>LYNK Directorio D’Negocios — Elige tu ciudad</title>
 <meta name="description" content="Mapa y directorio de negocios en Ixtapa-Zihuatanejo, Lázaro Cárdenas y Acapulco.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <style>
 :root{
   --bg:#ffffff; --bg2:#f4f4f5; --surface:#ffffff; --surface2:#fafafa;
@@ -248,6 +249,32 @@ footer a:hover{text-decoration:underline}
 @media(min-width:768px){.portals{grid-template-columns:repeat(3,1fr)}}
 .portal-card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--surface)}
 .portal-card h3{margin:0;font-size:18px}.portal-card p{color:var(--ink2);font-size:14px}.portal-card a{font-weight:900;color:var(--red);text-decoration:none}
+
+/* Escala 100+: tarjetas compactas, nunca una tarjeta gigante */
+.biz-grid{grid-template-columns:1fr;gap:10px;align-items:start}
+@media(min-width:640px){.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.biz-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.biz-card{display:flex;min-height:124px;border-radius:14px}
+.biz-card.premium{border-color:color-mix(in srgb,var(--red) 55%,var(--line));box-shadow:0 6px 20px rgba(225,6,0,.10)}
+.biz-thumb{width:92px;flex:0 0 92px;min-height:124px;background:linear-gradient(160deg,#181818,#2b2b2b 58%,#3d0a08);color:#fff;position:relative;overflow:hidden;display:grid;place-items:center}
+.biz-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.biz-thumb .initial{font-size:34px;font-weight:900;letter-spacing:-.04em}
+.biz-thumb .biz-num{top:8px;left:8px;width:24px;height:24px;font-size:12px}
+.biz-body{padding:11px 12px;flex:1;min-width:0;display:block}
+.biz-top h3{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-cat{font-size:10.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-desc{font-size:13px;line-height:1.35;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.biz-meta{gap:3px 10px;margin-top:7px;font-size:12px}
+.biz-meta div{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.biz-actions{margin-top:9px}
+.biz-actions .btn{min-height:36px;padding:0 11px;font-size:12.5px}
+.premium-badge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;vertical-align:2px;margin-left:5px}
+.load-more{display:flex;justify-content:center;margin:16px 0 4px}
+.load-more .btn{min-width:220px}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(225,6,0,.22)}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#e10600;color:#fff;font-weight:900}
+.sheet-actions{grid-template-columns:1fr 1fr}
+.sheet-actions .wide{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -336,28 +363,15 @@ footer a:hover{text-decoration:underline}
       <div class="biz-grid" id="bizGrid">
         <!-- Business card: only verified business -->
         <article class="biz-card" id="biz-morrocoy" tabindex="0" role="button" aria-label="Ver ficha de Minisuper Morrocoy" data-name="minisuper morrocoy abarrotes comercios el hujal" data-cat="comercios" data-city="ixtapa">
-          <span class="biz-cover">
-            <span class="biz-cover-fallback"><span class="big">Minisuper<br>Morrocoy</span><span class="small">Comercios · El Hujal</span></span>
-            <span class="biz-num">1</span>
-            <span class="biz-tier">En el mapa</span>
-          </span>
-          <span class="biz-body" style="display:block">
-            <span class="biz-top" style="display:flex">
-              <span><h3>Minisuper Morrocoy</h3><div class="biz-cat">Comercios · Abarrotes</div></span>
-              <span class="rating"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg> 5.0 <span>(1 reseña)</span></span>
-            </span>
-            <p class="biz-desc">Minisuper, ventas de abarrotes artículos de primera necesidad.</p>
-            <span class="biz-meta" style="display:flex">
-              <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Av. Paseo de los Viveros 100, Col. El Hujal</div>
-              <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 09:00 – 23:00 · Todos los días</div>
-            </span>
-            <span class="biz-actions" style="display:flex">
-              <span class="btn btn-dark btn-sm" style="flex:1">Ver ficha</span>
-              <span class="btn btn-ghost btn-sm">Cómo llegar</span>
-            </span>
-          </span>
+          <span class="biz-thumb"><span class="initial">M</span><span class="biz-num">1</span></span>
+          <span class="biz-body"><span class="biz-top" style="display:flex"><span style="min-width:0"><h3>Minisuper Morrocoy</h3><div class="biz-cat">Comercios · El Hujal</div></span></span>
+          <p class="biz-desc">Minisuper, ventas de abarrotes artículos de primera necesidad.</p>
+          <span class="biz-meta" style="display:flex"><div>09:00 – 23:00</div><div>El Hujal</div></span>
+          <span class="biz-actions" style="display:flex"><span class="btn btn-dark btn-sm" style="flex:1">Ver ficha</span></span></span>
         </article>
       </div>
+
+      <div class="load-more hidden" id="loadMoreWrap"><button class="btn btn-dark" id="loadMoreBtn" type="button">Cargar más negocios</button></div>
 
       <div class="empty hidden" id="emptyState">
         <h3 id="emptyTitle">Sin resultados en esta vista</h3>
@@ -544,12 +558,14 @@ footer a:hover{text-decoration:underline}
     <div class="note-box">Este negocio aparece hoy con ficha básica en el mapa. Con Perfil Plus, Micrositio Pro o Premium puede sumar logo, galería, redes sociales, QR y contacto directo.</div>
     <div class="sheet-actions">
       <a class="btn btn-dark" id="directionsBtn" href="#" target="_blank" rel="noopener">Cómo llegar</a>
-      <a class="btn btn-red" href="https://wa.me/527551049666?text=Hola%2C%20quiero%20mejorar%20la%20ficha%20de%20un%20negocio%20en%20LYNK" target="_blank" rel="noopener">Mejorar esta ficha</a>
+      <a class="btn btn-red" id="sheetWa" href="https://wa.me/527551049666" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost wide" href="https://wa.me/527551049666?text=Hola%2C%20quiero%20mejorar%20la%20ficha%20de%20un%20negocio%20en%20LYNK" target="_blank" rel="noopener">Mejorar esta ficha</a>
     </div>
   </div>
 </aside>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
@@ -557,8 +573,8 @@ footer a:hover{text-decoration:underline}
   var SUPABASE_URL='https://khwvkdzrigfenrwoxnht.supabase.co';
   var SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtod3ZrZHpyaWdmZW5yd294bmh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzODY5NDEsImV4cCI6MjEwNzk2Mjk0MX0.8pHbbzlDBHKqBUP0TRcBTskNV97pFqv5WgtwviEeXEI';
   // Fallback verificado: se muestra si Supabase/CDN no responde; se reemplaza con datos en vivo.
-  var businesses=[{nombre:'Minisuper Morrocoy',slug:'minisuper-morrocoy',categoria_nombre:'Comercios',desc_corta:'Minisuper, ventas de abarrotes artículos de primera necesidad.',dir:'Av. Paseo de los Viveros 100, Col. El Hujal',zona:'El Hujal',lat:17.67013,lng:-101.591846,abre:'09:00',cierra:'23:00'}];
-  var currentCity='ixtapa', currentFilter='all', searchTerm='';
+  var businesses=[{nombre:'Minisuper Morrocoy',slug:'minisuper-morrocoy',categoria_nombre:'Comercios',ciudad:'zihuatanejo',plan:'gratis',destacado:true,desc_corta:'Minisuper, ventas de abarrotes artículos de primera necesidad.',dir:'Av. Paseo de los Viveros 100, Col. El Hujal',zona:'El Hujal',lat:17.67013,lng:-101.591846,abre:'09:00',cierra:'23:00'}];
+  var currentCity='ixtapa', currentFilter='all', searchTerm='', PAGE_SIZE=24, shown=PAGE_SIZE;
   var cityNames={ixtapa:'Ixtapa-Zihuatanejo',lazaro:'Lázaro Cárdenas',acapulco:'Acapulco'};
 
   var brandLogo=document.querySelector('.brand-logo');
@@ -574,8 +590,13 @@ footer a:hover{text-decoration:underline}
   function hours(b){return (b.abre&&b.cierra)?(b.abre+' – '+b.cierra):'Horario por confirmar';}
   // Corrección de presentación aprobada: Morrocoy es Comercios (en BD figura Servicios; no se edita BD aquí).
   function fixCat(b){ if(b.slug==='minisuper-morrocoy') b.categoria_nombre='Comercios'; return b; }
+  function citySlug(v){v=catSlug(v||'ixtapa'); if(v.indexOf('lazaro')!==-1) return 'lazaro'; if(v.indexOf('acapulco')!==-1) return 'acapulco'; return 'ixtapa';}
+  function planScore(b){var p=catSlug(b.plan||''); if(p.indexOf('premium')!==-1||p.indexOf('exclusivo')!==-1) return 3; if(p.indexOf('micrositio')!==-1||p.indexOf('pro')!==-1) return 2; if(p.indexOf('plus')!==-1) return 1; return 0;}
+  function isPremium(b){return planScore(b)>=3;}
+  function waLink(b){var n=String(b.wa||b.tel||'').replace(/\D/g,''); if(n.length===10)n='52'+n; if(n.length<12)n=WA; return 'https://wa.me/'+n+'?text='+encodeURIComponent('Hola, quiero información de '+b.nombre+' en LYNK');}
+  function imgSrc(b){return b.logo||b.foto||(Array.isArray(b.galeria)&&b.galeria[0])||'';}
 
-  var map=null, markers=[];
+  var map=null, markers=[], clusterGroup=null;
   function initMap(){
     if(!window.L){ return; }
     map=L.map('map',{scrollWheelZoom:false}).setView([17.67013,-101.591846],13);
@@ -584,38 +605,62 @@ footer a:hover{text-decoration:underline}
   }
   function renderMarkers(list){
     if(!map) return;
-    markers.forEach(function(m){map.removeLayer(m);}); markers=[];
+    if(clusterGroup){map.removeLayer(clusterGroup);clusterGroup=null;}
+    markers=[];
+    clusterGroup=(L.markerClusterGroup?L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:55,chunkedLoading:true}):L.layerGroup());
     list.forEach(function(b,i){
       if(b.lat==null||b.lng==null) return;
       var icon=L.divIcon({className:'',html:'<div class="pin"><span>'+(i+1)+'</span></div>',iconSize:[32,32],iconAnchor:[16,30]});
-      var m=L.marker([b.lat,b.lng],{icon:icon}).addTo(map);
-      m.bindPopup('<div class="lynk-popup"><div class="cat">'+esc(b.categoria_nombre||'')+'</div><h3>'+esc(b.nombre)+'</h3><p>'+esc(addr(b))+'<br>'+esc(hours(b))+'</p><a href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero información de '+b.nombre+' en LYNK')+'" target="_blank" rel="noopener">WhatsApp</a></div>');
+      var m=L.marker([b.lat,b.lng],{icon:icon});
+      m.bindPopup('<div class="lynk-popup"><div class="cat">'+esc(b.categoria_nombre||'')+(b.zona?' · '+esc(b.zona):'')+'</div><h3>'+esc(b.nombre)+'</h3><p>'+esc(addr(b))+'<br>'+esc(hours(b))+'</p><a href="'+waLink(b)+'" target="_blank" rel="noopener">WhatsApp</a></div>');
       m.on('click',function(){ openSheet(b); });
-      markers.push(m);
+      markers.push(m); clusterGroup.addLayer(m);
     });
+    map.addLayer(clusterGroup);
     if(markers.length===1) map.setView(markers[0].getLatLng(),14);
     else if(markers.length>1) map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15));
   }
   function cardHTML(b,i){
     var search=(b.nombre+' '+(b.categoria_nombre||'')+' '+(b.zona||'')+' '+(b.desc_corta||'')).toLowerCase();
-    return '<article class="biz-card" tabindex="0" role="button" aria-label="Ver ficha de '+esc(b.nombre)+'" data-i="'+i+'" data-cat="'+esc(catSlug(b.categoria_nombre))+'" data-name="'+esc(search)+'">'
-      +'<span class="biz-cover"><span class="biz-cover-fallback"><span class="big">'+esc(b.nombre)+'</span><span class="small">'+esc(b.categoria_nombre||'')+(b.zona?' · '+esc(b.zona):'')+'</span></span><span class="biz-num">'+(i+1)+'</span><span class="biz-tier">En el mapa</span></span>'
-      +'<span class="biz-body" style="display:block"><span class="biz-top" style="display:flex"><span><h3>'+esc(b.nombre)+'</h3><div class="biz-cat">'+esc(b.categoria_nombre||'')+'</div></span></span>'
+    var img=imgSrc(b), thumb=img?'<img src="'+esc(img)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="initial">'+esc((b.nombre||'L').trim().charAt(0).toUpperCase())+'</span>';
+    return '<article class="biz-card'+(isPremium(b)?' premium':'')+'" tabindex="0" role="button" aria-label="Ver ficha de '+esc(b.nombre)+'" data-i="'+i+'" data-cat="'+esc(catSlug(b.categoria_nombre))+'" data-name="'+esc(search)+'">'
+      +'<span class="biz-thumb">'+thumb+'<span class="biz-num">'+(i+1)+'</span></span>'
+      +'<span class="biz-body"><span class="biz-top" style="display:flex"><span style="min-width:0"><h3>'+esc(b.nombre)+(isPremium(b)?'<span class="premium-badge">Premium</span>':'')+'</h3><div class="biz-cat">'+esc(b.categoria_nombre||'Negocio')+(b.zona?' · '+esc(b.zona):'')+'</div></span></span>'
       +'<p class="biz-desc">'+esc(b.desc_corta||b.descripcion||'')+'</p>'
-      +'<span class="biz-meta" style="display:flex"><div>'+esc(addr(b))+'</div><div>'+esc(hours(b))+' · Todos los días</div></span>'
-      +'<span class="biz-actions" style="display:flex"><span class="btn btn-dark btn-sm" style="flex:1">Ver ficha</span><a class="btn btn-red btn-sm" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero información de '+b.nombre+' en LYNK')+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">WhatsApp</a></span></span></article>';
+      +'<span class="biz-meta" style="display:flex"><div>'+esc(hours(b))+'</div><div>'+esc(b.zona||addr(b))+'</div></span>'
+      +'<span class="biz-actions" style="display:flex"><span class="btn btn-dark btn-sm" style="flex:1">Ver ficha</span><a class="btn btn-red btn-sm" href="'+waLink(b)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">WhatsApp</a></span></span></article>';
   }
+  function inCity(){return businesses.filter(function(b){return citySlug(b.ciudad)===currentCity;});}
   function visible(){
-    return businesses.filter(function(b){
+    return inCity().filter(function(b){
       var okF=currentFilter==='all'||catSlug(b.categoria_nombre)===currentFilter;
-      var hay=(b.nombre+' '+(b.categoria_nombre||'')+' '+(b.zona||'')+' '+(b.desc_corta||'')).toLowerCase();
+      var hay=(b.nombre+' '+(b.categoria_nombre||'')+' '+(b.zona||'')+' '+(b.desc_corta||'')+' '+(b.descripcion||'')).toLowerCase();
       return okF&&(!searchTerm||hay.indexOf(searchTerm)!==-1);
+    }).sort(function(a,b){return planScore(b)-planScore(a)||(!!b.destacado)-(!!a.destacado)||String(a.nombre).localeCompare(String(b.nombre),'es');});
+  }
+  function renderFilters(){
+    var counts={}, total=0;
+    inCity().forEach(function(b){var k=catSlug(b.categoria_nombre||'otros');counts[k]=(counts[k]||0)+1;total++;});
+    if(currentFilter!=='all'&&!counts[currentFilter]) currentFilter='all';
+    var labels={}; inCity().forEach(function(b){labels[catSlug(b.categoria_nombre||'otros')]=b.categoria_nombre||'Otros';});
+    var html='<button class="fbtn" data-filter="all" aria-pressed="'+(currentFilter==='all')+'">Todos <span class="cnt">· '+total+'</span></button>';
+    Object.keys(counts).sort(function(a,b){return labels[a].localeCompare(labels[b],'es');}).forEach(function(k){
+      html+='<button class="fbtn" data-filter="'+esc(k)+'" aria-pressed="'+(currentFilter===k)+'">'+esc(labels[k])+' <span class="cnt">· '+counts[k]+'</span></button>';
+    });
+    document.getElementById('filters').innerHTML=html;
+    document.querySelectorAll('.fbtn').forEach(function(btn){btn.addEventListener('click',function(){currentFilter=btn.getAttribute('data-filter');shown=PAGE_SIZE;applyState();});});
+    document.querySelectorAll('.city-btn').forEach(function(btn){
+      var c=btn.getAttribute('data-city'), n=businesses.filter(function(b){return citySlug(b.ciudad)===c;}).length;
+      var span=btn.querySelector('span'); if(span) span.textContent=n+(n===1?' negocio':' negocios')+(n?' · Activo':' · Muy pronto');
     });
   }
   function applyState(){
+    renderFilters();
     resultsTitle.textContent='Negocios en '+cityNames[currentCity];
-    if(currentCity!=='ixtapa'){
-      bizGrid.classList.add('hidden'); emptyState.classList.add('hidden'); cityEmpty.classList.remove('hidden');
+    var cityList=inCity(), list=visible(), page=list.slice(0,shown);
+    var loadWrap=document.getElementById('loadMoreWrap'), loadBtn=document.getElementById('loadMoreBtn');
+    if(!cityList.length){
+      bizGrid.classList.add('hidden'); emptyState.classList.add('hidden'); cityEmpty.classList.remove('hidden'); loadWrap.classList.add('hidden');
       document.getElementById('cityEmptyTitle').textContent=cityNames[currentCity]+' aún no tiene negocios en LYNK';
       resultsCount.textContent='0 resultados'; mapBadge.textContent=cityNames[currentCity]+' — próximamente';
       if(mapEl) mapEl.style.opacity='.35'; if(pinBtn&&!map) pinBtn.style.display='none';
@@ -623,20 +668,22 @@ footer a:hover{text-decoration:underline}
     }
     if(mapEl) mapEl.style.opacity='1';
     cityEmpty.classList.add('hidden');
-    var list=visible();
-    bizGrid.innerHTML=list.map(function(b){return cardHTML(b,businesses.indexOf(b));}).join('');
+    bizGrid.innerHTML=page.map(function(b){return cardHTML(b,list.indexOf(b));}).join('');
     bizGrid.classList.toggle('hidden',!list.length);
     emptyState.classList.toggle('hidden',!!list.length);
-    resultsCount.textContent=list.length+(list.length===1?' resultado':' resultados');
-    mapBadge.textContent='Ixtapa-Zihuatanejo — '+list.length+(list.length===1?' marcador':' marcadores');
+    loadWrap.classList.toggle('hidden',shown>=list.length);
+    loadBtn.textContent='Cargar más negocios ('+Math.min(PAGE_SIZE,list.length-shown)+' de '+(list.length-shown)+' restantes)';
+    resultsCount.textContent=list.length?('Mostrando '+page.length+' de '+list.length):'0 resultados';
+    mapBadge.textContent=cityNames[currentCity]+' — '+list.length+(list.length===1?' marcador':' marcadores');
     if(pinBtn&&!map) pinBtn.style.display=list.length?'flex':'none';
     bizGrid.querySelectorAll('.biz-card').forEach(function(card){
-      var b=businesses[+card.getAttribute('data-i')];
+      var b=list[+card.getAttribute('data-i')];
       card.addEventListener('click',function(){openSheet(b);});
       card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet(b);}});
     });
     renderMarkers(list);
   }
+  document.getElementById('loadMoreBtn').addEventListener('click',function(){shown+=PAGE_SIZE;applyState();});
   // Sheet
   var sheet=document.getElementById('sheet'), backdrop=document.getElementById('backdrop');
   function openSheet(b){
@@ -645,10 +692,11 @@ footer a:hover{text-decoration:underline}
     document.getElementById('sheetCat').textContent=(b.categoria_nombre||'')+(b.zona?' · '+b.zona:'');
     document.getElementById('sheetCat2').textContent=b.categoria_nombre||'';
     document.getElementById('sheetDesc').textContent=b.desc_corta||b.descripcion||'';
-    document.getElementById('sheetAddr').textContent=addr(b)+', Ixtapa-Zihuatanejo, Guerrero';
+    document.getElementById('sheetAddr').textContent=addr(b)+', '+cityNames[citySlug(b.ciudad)]+', Guerrero';
+    document.getElementById('sheetWa').href=waLink(b);
     document.getElementById('sheetHours').textContent=hours(b)+' todos los días';
     document.getElementById('sheetHours2').textContent='Lunes a domingo · '+hours(b);
-    document.getElementById('directionsBtn').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(b.nombre+', '+addr(b)+', Ixtapa-Zihuatanejo, Guerrero');
+    document.getElementById('directionsBtn').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(b.nombre+', '+addr(b)+', '+cityNames[citySlug(b.ciudad)]+', Guerrero');
     sheet.classList.add('open'); backdrop.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   }
   function closeSheet(){sheet.classList.remove('open');backdrop.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';}
@@ -658,7 +706,7 @@ footer a:hover{text-decoration:underline}
   if(pinBtn) pinBtn.addEventListener('click',function(){openSheet(businesses[0]);});
   // Cities / filters / search
   var cityBtns=document.querySelectorAll('.city-btn');
-  function setCity(c){currentCity=c;cityBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-city')===c?'true':'false');});applyState();}
+  function setCity(c){currentCity=c;shown=PAGE_SIZE;currentFilter='all';cityBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-city')===c?'true':'false');});applyState();}
   cityBtns.forEach(function(btn){btn.addEventListener('click',function(){setCity(btn.getAttribute('data-city'));document.querySelector('.map-section').scrollIntoView({behavior:'smooth',block:'start'});});});
   document.getElementById('backToIxtapa').addEventListener('click',function(){setCity('ixtapa');});
   document.querySelectorAll('.fbtn').forEach(function(btn){btn.addEventListener('click',function(){
@@ -667,8 +715,8 @@ footer a:hover{text-decoration:underline}
     if(currentCity!=='ixtapa') setCity('ixtapa'); else applyState();
   });});
   document.getElementById('searchInput').addEventListener('input',function(e){
-    searchTerm=e.target.value.trim().toLowerCase();
-    if(searchTerm&&currentCity!=='ixtapa') setCity('ixtapa'); else applyState();
+    searchTerm=e.target.value.trim().toLowerCase();shown=PAGE_SIZE;
+    applyState();
   });
   initMap(); applyState();
   // Datos en vivo Supabase (solo lectura, anon key pública + RLS)
