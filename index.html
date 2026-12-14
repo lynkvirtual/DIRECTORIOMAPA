@@ -136,6 +136,15 @@ img{max-width:100%; display:block}
 .map-attrib a{color:var(--muted)}
 .pin{width:32px; height:32px; background:var(--red); color:#fff; border:2.5px solid #fff; border-radius:50% 50% 50% 4px; transform:rotate(-45deg); display:grid; place-items:center; font-weight:800; font-size:14px; box-shadow:0 4px 14px rgba(0,0,0,.3); cursor:pointer}
 .pin span{transform:rotate(45deg)}
+.lynk-marker{background:transparent;border:0}
+.lynk-marker .pin{width:42px;height:42px;font-size:16px;border-width:3px}
+.lynk-marker .pin.approx{background:#111}
+.lynk-marker .pin-label{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:rgba(10,10,10,.92);color:#fff;font-size:11px;font-weight:800;line-height:1.1;padding:5px 8px;border-radius:999px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px rgba(0,0,0,.28);pointer-events:none}
+@media(max-width:640px){#map{height:440px}.map-shell{min-height:440px}.lynk-marker .pin-label{display:none}.leaflet-touch .leaflet-bar a{width:38px;height:38px;line-height:38px}}
+.map-hint{position:absolute;right:12px;top:12px;z-index:5;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:9px 11px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none}
+.sheet-back{position:absolute;top:12px;left:12px;z-index:3;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:999px;background:#e10600;color:#fff;font:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:7px}
+.sheet-back:active{transform:scale(.97)}
+.sheet-hero{padding-top:68px}
 .pin--on{background:#000; transform:rotate(-45deg) scale(1.15)}
 
 /* Results */
@@ -525,13 +534,13 @@ footer a:hover{text-decoration:underline}
   <section class="map-section" aria-label="Mapa de negocios">
     <div class="map-shell">
       <div id="map" role="application" aria-label="Mapa interactivo con negocios"></div>
-      <div class="map-badge"><i></i> <span id="mapBadgeText">Ixtapa-Zihuatanejo — 1 marcador</span></div>
+      <div class="map-badge"><i></i> <span id="mapBadgeText">Ixtapa-Zihuatanejo — 1 marcador</span></div><div class="map-hint">👆 Toca un pin</div>
       <button class="map-pin-btn" id="mapPinBtn" aria-label="Ver ficha de Minisuper Morrocoy">
         <span class="pin-label">1 · Minisuper Morrocoy</span>
         <span class="pin-visual"><span>1</span></span>
       </button>
     </div>
-    <p class="map-attrib" id="mapAttrib"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · Toca el marcador para ver la ficha completa.</p>
+    <p class="map-attrib" id="mapAttrib"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · Toca un pin rojo para abrir el negocio. Pines negros: ubicación aproximada por zona, por confirmar con el negocio.</p>
 
     <div class="results-head">
       <h2 id="resultsTitle">Negocios en Ixtapa-Zihuatanejo</h2>
@@ -728,7 +737,7 @@ footer a:hover{text-decoration:underline}
 <div class="sheet-backdrop" id="backdrop"></div>
 <aside class="sheet" id="sheet" aria-hidden="true" aria-label="Ficha del negocio">
   <div class="sheet-hero">
-    <button class="sheet-close" id="sheetClose" aria-label="Cerrar ficha">×</button>
+    <button class="sheet-back" id="sheetBack" type="button" aria-label="Volver al directorio">← Volver</button><button class="sheet-close" id="sheetClose" aria-label="Cerrar ficha">×</button>
     <div id="sheetCat" style="font-size:11px; letter-spacing:.14em; font-weight:800; text-transform:uppercase; opacity:.8">Comercios · Abarrotes · El Hujal</div>
     <div id="sheetName" style="font-size:30px; font-weight:900; letter-spacing:-.02em; line-height:1.05; margin-top:4px">Minisuper Morrocoy</div>
     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap">
@@ -998,22 +1007,37 @@ footer a:hover{text-decoration:underline}
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
     if(pinBtn) pinBtn.style.display='none';
   }
+  var ZONE_CENTERS={'la puerta':[17.6715,-101.5975],'morrocoy':[17.6678,-101.5932],'ixtapa zona hotelera':[17.6622,-101.6045],'ixtapa':[17.6622,-101.6045],'zihuatanejo':[17.6415,-101.5517]};
+  function slugHash(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return Math.abs(h);}
+  function bizCoords(b,zoneIndex){
+    var lat=parseFloat(b.lat),lng=parseFloat(b.lng);
+    if(isFinite(lat)&&isFinite(lng)&&lat&&lng)return{lat:lat,lng:lng,approx:false};
+    var z=normText(b.zona||b.dir||''),c=null;
+    Object.keys(ZONE_CENTERS).forEach(function(k){if(!c&&z.indexOf(k)!==-1)c=ZONE_CENTERS[k];});
+    if(!c)c=ZONE_CENTERS['ixtapa'];
+    var h=slugHash(bizSlug(b)),angle=(h%628)/100,radius=0.0012+((zoneIndex%18)*0.00042);
+    var elong=z.indexOf('hotelera')!==-1?1.9:1.15;
+    return{lat:c[0]+Math.sin(angle)*radius,lng:c[1]+Math.cos(angle)*radius*elong,approx:true};
+  }
   function renderMarkers(list){
     if(!map) return;
     if(clusterGroup){map.removeLayer(clusterGroup);clusterGroup=null;}
     markers=[];
-    clusterGroup=(L.markerClusterGroup?L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:55,chunkedLoading:true}):L.layerGroup());
+    clusterGroup=(L.markerClusterGroup?L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:38,spiderfyOnMaxZoom:true,zoomToBoundsOnClick:true,chunkedLoading:true}):L.layerGroup());
+    var zoneCounts={};
     list.forEach(function(b,i){
-      if(b.lat==null||b.lng==null) return;
-      var icon=L.divIcon({className:'',html:'<div class="pin"><span>'+(i+1)+'</span></div>',iconSize:[32,32],iconAnchor:[16,30]});
-      var m=L.marker([b.lat,b.lng],{icon:icon});
-      m.bindPopup('<div class="lynk-popup"><div class="cat">'+esc(b.categoria_nombre||'')+(b.zona?' · '+esc(b.zona):'')+'</div><h3>'+esc(b.nombre)+'</h3><p>'+esc(addr(b))+'<br>'+esc(hours(b))+'</p><a href="'+waLink(b)+'" target="_blank" rel="noopener">WhatsApp</a></div>');
+      var zk=normText(b.zona||'ixtapa'); zoneCounts[zk]=(zoneCounts[zk]||0)+1;
+      var co=bizCoords(b,zoneCounts[zk]-1); b._mapApprox=co.approx;
+      var icon=L.divIcon({className:'lynk-marker',html:'<div class="pin'+(co.approx?' approx':'')+'"><span>'+(i+1)+'</span></div><div class="pin-label">'+esc(b.nombre)+'</div>',iconSize:[42,42],iconAnchor:[21,40]});
+      var m=L.marker([co.lat,co.lng],{icon:icon,title:b.nombre,keyboard:true});
+      m.bindPopup('<div class="lynk-popup"><div class="cat">'+esc(b.categoria_nombre||'')+(b.zona?' · '+esc(b.zona):'')+'</div><h3>'+esc(b.nombre)+'</h3><p>'+esc(addr(b))+'<br>'+esc(hours(b))+(co.approx?'<br><strong>Ubicación aproximada por zona</strong>':'')+'</p><button type="button" class="btn btn-red btn-sm" data-open-biz="'+esc(bizSlug(b))+'">Ver ficha →</button> <a href="'+waLink(b)+'" target="_blank" rel="noopener">WhatsApp</a></div>',{closeButton:true,offset:[0,-34]});
       m.on('click',function(){ openSheet(b); });
       markers.push(m); clusterGroup.addLayer(m);
     });
     map.addLayer(clusterGroup);
-    if(markers.length===1) map.setView(markers[0].getLatLng(),14);
-    else if(markers.length>1) map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15));
+    if(markers.length===1) map.setView(markers[0].getLatLng(),15);
+    else if(markers.length>1) map.fitBounds(L.featureGroup(markers).getBounds().pad(0.12));
+    setTimeout(function(){map.invalidateSize();},80);
   }
   function cardHTML(b,i){
     var search=(b.nombre+' '+(b.categoria_nombre||'')+' '+(b.zona||'')+' '+(b.desc_corta||'')).toLowerCase();
@@ -1137,8 +1161,8 @@ footer a:hover{text-decoration:underline}
   }
   document.getElementById('loadMoreBtn').addEventListener('click',function(){shown+=PAGE_SIZE;applyState();});
   // Sheet
-  var sheet=document.getElementById('sheet'), backdrop=document.getElementById('backdrop');
-  function openSheet(b){
+  var sheet=document.getElementById('sheet'), backdrop=document.getElementById('backdrop'), sheetReturnScroll=0, sheetHistoryPushed=false;
+  function openSheet(b,opts){ opts=opts||{}; if(!sheet.classList.contains('open'))sheetReturnScroll=window.scrollY||0;
     b=b||businesses[0]; if(!b) return;
     document.getElementById('sheetName').textContent=b.nombre;
     document.getElementById('sheetCat').textContent=(b.categoria_nombre||'')+(b.zona?' · '+b.zona:'');
@@ -1152,19 +1176,29 @@ footer a:hover{text-decoration:underline}
     renderOrder(b);
     document.getElementById('sheetShareLink').textContent=bizUrl(b);
     document.getElementById('shareFbBtn').href=fbShareUrl(b);
-    try{history.replaceState(null,'','?n='+encodeURIComponent(bizSlug(b))+'#negocio/'+encodeURIComponent(bizSlug(b)));}catch(e){}
+    try{var u='?n='+encodeURIComponent(bizSlug(b))+'#negocio/'+encodeURIComponent(bizSlug(b)); if(opts.fromHistory||opts.replace){history.replaceState({lynkSheet:bizSlug(b)},'',u);sheetHistoryPushed=!!opts.fromHistory;}else{history.pushState({lynkSheet:bizSlug(b)},'',u);sheetHistoryPushed=true;}}catch(e){}
     sheet.classList.add('open'); backdrop.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   }
-  function closeSheet(){sheet.classList.remove('open');backdrop.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';
-    try{if(/[?&]n=/.test(location.search)||location.hash.indexOf('#negocio/')===0)history.replaceState(null,'',location.pathname);}catch(e){}}
+  function hideSheet(){sheet.classList.remove('open');backdrop.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';window.scrollTo(0,sheetReturnScroll||0);}
+  function closeSheet(fromHistory){
+    if(!sheet.classList.contains('open'))return;
+    if(sheetHistoryPushed&&!fromHistory){history.back();return;}
+    sheetHistoryPushed=false;hideSheet();
+    try{if(/[?&]n=/.test(location.search)||location.hash.indexOf('#negocio/')===0)history.replaceState(null,'',location.pathname);}catch(e){}
+  }
+  window.addEventListener('popstate',function(e){
+    if(sheet.classList.contains('open')&&!(e.state&&e.state.lynkSheet)){sheetHistoryPushed=false;hideSheet();return;}
+    if(e.state&&e.state.lynkSheet){var b=businesses.filter(function(x){return bizSlug(x)===e.state.lynkSheet;})[0];if(b)openSheet(b,{fromHistory:true});}
+  });
   document.getElementById('shareCopyBtn').addEventListener('click',function(){if(currentBiz)copyText(bizUrl(currentBiz),this);});
   document.getElementById('shareNativeBtn').addEventListener('click',function(){if(currentBiz)shareBiz(currentBiz,this);});
   function slugFromUrl(){var m=location.search.match(/[?&]n=([^&]+)/); if(m)return decodeURIComponent(m[1]); var h=location.hash.match(/^#negocio\/(.+)$/); return h?decodeURIComponent(h[1]):'';}
-  function openFromUrl(){var s=slugFromUrl(); if(!s)return false; var b=businesses.filter(function(x){return bizSlug(x)===s;})[0]; if(b){openSheet(b);return true;} return false;}
-  window.addEventListener('hashchange',function(){if(location.hash.indexOf('#negocio/')===0)openFromUrl();});
-  document.getElementById('sheetClose').addEventListener('click',closeSheet);
-  backdrop.addEventListener('click',closeSheet);
+  function openFromUrl(){var s=slugFromUrl(); if(!s)return false; var b=businesses.filter(function(x){return bizSlug(x)===s;})[0]; if(b){openSheet(b,{replace:true});return true;} return false;}
+  window.addEventListener('hashchange',function(){if(location.hash.indexOf('#negocio/')===0)openFromUrl();else if(sheet.classList.contains('open'))closeSheet(true);});
+  document.getElementById('sheetClose').addEventListener('click',function(){closeSheet();});document.getElementById('sheetBack').addEventListener('click',function(){closeSheet();});
+  backdrop.addEventListener('click',function(){closeSheet();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+  document.addEventListener('click',function(e){var btn=e.target.closest('[data-open-biz]');if(!btn)return;var b=businesses.filter(function(x){return bizSlug(x)===btn.getAttribute('data-open-biz');})[0];if(b)openSheet(b);});
   if(pinBtn) pinBtn.addEventListener('click',function(){openSheet(businesses[0]);});
   // Cities / filters / search
   var cityBtns=document.querySelectorAll('.city-btn');
