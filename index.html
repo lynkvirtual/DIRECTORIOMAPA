@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>LYNK Directorio — Ixtapa-Zihuatanejo</title>
+<title>LYNK Directorio D’Negocios — Elige tu ciudad</title>
 <meta name="description" content="Mapa y directorio de negocios en Ixtapa-Zihuatanejo, Lázaro Cárdenas y Acapulco.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -38,7 +38,7 @@ img{max-width:100%; display:block}
 .topbar{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
 .topbar-in{display:flex; align-items:center; justify-content:space-between; gap:12px; height:60px}
 .brand{display:flex; align-items:center; gap:10px; text-decoration:none}
-.brand-logo{height:52px;width:auto;object-fit:contain}
+.brand-logo{height:72px;width:auto;object-fit:contain}
 .foot-seal{width:220px;max-width:100%;height:auto;margin-top:10px}
 .leaflet-container{font:inherit}
 .lynk-popup{font-family:inherit;min-width:210px}
@@ -225,6 +225,28 @@ footer a:hover{text-decoration:underline}
 .sheet-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px}
 .note-box{margin-top:16px; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13.5px; color:var(--ink2)}
 .hidden{display:none!important}
+
+/* Portada LYNK */
+.cover{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 22%,rgba(0,170,255,.34),transparent 34%),radial-gradient(circle at 72% 70%,rgba(0,90,255,.25),transparent 38%),linear-gradient(135deg,#020711 0%,#04142b 58%,#02040a 100%);color:#fff}
+.cover:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#55c7ff 1.5px,transparent 2px),radial-gradient(circle,#1e90ff 1px,transparent 1.6px);background-size:92px 92px,57px 57px;background-position:72% 18%,80% 42%;opacity:.55;mask-image:linear-gradient(90deg,transparent 38%,#000 72%)}
+.cover-in{position:relative;display:grid;gap:22px;padding:34px 0 38px;align-items:center}
+@media(min-width:820px){.cover-in{grid-template-columns:1.05fr .95fr;padding:52px 0 58px}}
+.cover-logo{width:min(520px,92vw);height:auto;filter:drop-shadow(0 14px 28px rgba(0,0,0,.45))}
+.cover-kicker{letter-spacing:.24em;font-weight:900;font-size:13px;color:#fff;margin-top:2px}
+.cover-kicker b{color:#ff2a22}
+.cover h1{font-size:clamp(30px,6vw,54px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-transform:uppercase;color:#ff2118;max-width:620px}
+.cover p{color:#dbeafe;font-size:17px;max-width:560px;margin:14px 0 0}
+.cover-cities{display:grid;gap:10px}
+.cover-city{text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(125,211,252,.45);color:#fff;border-radius:18px;padding:16px 18px;cursor:pointer;backdrop-filter:blur(8px)}
+.cover-city:hover,.cover-city:focus-visible{background:rgba(0,145,255,.22);outline:2px solid #38bdf8}
+.cover-city strong{display:block;font-size:21px}
+.cover-city span{color:#bfdbfe;font-size:13px;font-weight:700}
+.portals-link{display:inline-flex;margin-top:16px;color:#fff;font-weight:900;text-decoration:none;border-bottom:2px solid #ff2118;padding-bottom:2px}
+.watermark{position:fixed;right:-70px;bottom:72px;width:300px;opacity:.055;pointer-events:none;z-index:0}
+.portals{display:grid;gap:12px;margin-top:20px}
+@media(min-width:768px){.portals{grid-template-columns:repeat(3,1fr)}}
+.portal-card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--surface)}
+.portal-card h3{margin:0;font-size:18px}.portal-card p{color:var(--ink2);font-size:14px}.portal-card a{font-weight:900;color:var(--red);text-decoration:none}
 </style>
 </head>
 <body>
@@ -242,7 +264,25 @@ footer a:hover{text-decoration:underline}
   </div>
 </header>
 
-<main class="wrap">
+
+<section class="cover" id="inicio" aria-label="Portada LYNK, elige tu ciudad">
+ <div class="wrap cover-in">
+  <div>
+   <img class="cover-logo" id="coverLogo" alt="LYNK Digital Strategy">
+   <div class="cover-kicker"><b>D</b>IRECTORIO <b>D’</b>NEGOCIOS</div>
+   <h1>Coloca a tu negocio donde lo estarán buscando</h1>
+   <p>LYNK. Que lo sueñen, que lo recuerden, que lo encuentren. Elige tu ciudad y entra al mapa.</p>
+   <a class="portals-link" href="#portales">Portales de México IA →</a>
+  </div>
+  <div class="cover-cities" role="group" aria-label="Selecciona tu ciudad">
+   <button class="cover-city" data-cover-city="ixtapa"><strong>Ixtapa-Zihuatanejo</strong><span>Directorio activo · Entrar al mapa →</span></button>
+   <button class="cover-city" data-cover-city="lazaro"><strong>Lázaro Cárdenas</strong><span>Directorio en preparación · Ver ciudad →</span></button>
+   <button class="cover-city" data-cover-city="acapulco"><strong>Acapulco</strong><span>Directorio en preparación · Ver ciudad →</span></button>
+  </div>
+ </div>
+</section>
+<img class="watermark" id="watermarkLogo" alt="" aria-hidden="true">
+<main class="wrap" id="directorio">
   <!-- HERO -->
   <section class="hero">
     <h1>Encuentra negocios en <em>Ixtapa-Zihuatanejo</em>, directo en el mapa.</h1>
@@ -442,7 +482,16 @@ footer a:hover{text-decoration:underline}
   </section>
 
   <!-- FINAL CTA -->
-  <section class="final">
+  
+<section class="section" id="portales">
+ <div class="section-head"><h2>Portales de México IA</h2><p>LYNK y los portales de cada ciudad, conectados: noticias y vida local en el portal, negocios en el mapa LYNK.</p></div>
+ <div class="portals">
+  <article class="portal-card"><h3>Portal de Ixtapa</h3><p>Noticias, sociales y vida diaria de Ixtapa-Zihuatanejo.</p><span class="status-tag soon">Muy pronto</span></article>
+  <article class="portal-card"><h3>Portal de Lázaro Cárdenas</h3><p>La ciudad y su gente, conectada con su directorio LYNK.</p><a href="https://www.facebook.com/profile.php?id=61596568392178" target="_blank" rel="noopener">Ver portal en Facebook →</a></article>
+  <article class="portal-card"><h3>Portal de Acapulco</h3><p>Noticias, sociales y negocios del puerto.</p><span class="status-tag soon">Muy pronto</span></article>
+ </div>
+</section>
+<section class="final">
     <h2>¿Tu negocio aún no está en el mapa?</h2>
     <p>Regístralo hoy. El alta básica es gratis y en minutos tu negocio puede ser encontrado por quien busca justo lo que vendes.</p>
     <div class="row">
@@ -512,6 +561,10 @@ footer a:hover{text-decoration:underline}
   var businesses=[{nombre:'Minisuper Morrocoy',slug:'minisuper-morrocoy',categoria_nombre:'Comercios',desc_corta:'Minisuper, ventas de abarrotes artículos de primera necesidad.',dir:'Av. Paseo de los Viveros 100, Col. El Hujal',zona:'El Hujal',lat:17.67013,lng:-101.591846,abre:'09:00',cierra:'23:00'}];
   var currentCity='ixtapa', currentFilter='all', searchTerm='';
   var cityNames={ixtapa:'Ixtapa-Zihuatanejo',lazaro:'Lázaro Cárdenas',acapulco:'Acapulco'};
+
+  var brandLogo=document.querySelector('.brand-logo');
+  if(brandLogo){document.getElementById('coverLogo').src=brandLogo.src;document.getElementById('watermarkLogo').src=brandLogo.src;}
+  document.querySelectorAll('[data-cover-city]').forEach(function(b){b.addEventListener('click',function(){setCity(b.getAttribute('data-cover-city'));document.getElementById('directorio').scrollIntoView({behavior:'smooth'});});});
   var bizGrid=document.getElementById('bizGrid'), emptyState=document.getElementById('emptyState'),
       cityEmpty=document.getElementById('cityEmpty'), resultsTitle=document.getElementById('resultsTitle'),
       resultsCount=document.getElementById('resultsCount'), mapBadge=document.getElementById('mapBadgeText'),
