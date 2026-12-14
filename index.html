@@ -182,6 +182,13 @@ img{max-width:100%; display:block}
 .pack li{font-size:14px; padding:6px 0 6px 24px; position:relative; opacity:.92}
 .pack li svg{position:absolute; left:0; top:8px}
 .pack .btn{margin-top:18px; width:100%}
+/* Paquetes visuales: mini mockups CSS/SVG ligeros */
+.pack-visual{margin:0 0 16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f4f4f5}
+.pack-visual svg{display:block;width:100%;height:auto}
+.pack-visual figcaption{padding:8px 10px;font-size:11.5px;font-weight:800;letter-spacing:.02em;background:var(--surface);color:var(--ink2);border-top:1px solid var(--line)}
+.pack.featured .pack-visual{border-color:#333;background:#111}
+.pack.featured .pack-visual figcaption{background:#171717;color:#f4f4f5;border-top-color:#333}
+
 .pack.featured .btn{background:var(--red); color:#fff}
 
 /* Cities status */
@@ -528,10 +535,11 @@ footer a:hover{text-decoration:underline}
   <section class="section" id="paquetes">
     <div class="section-head">
       <h2>Paquetes para negocios</h2>
-      <p>Empieza gratis y crece cuando lo necesites. Los precios están por definirse — hoy te registramos y te asesoramos sin costo por WhatsApp.</p>
+      <p>Mira cómo se ve cada nivel y elige. Empieza gratis y crece cuando lo necesites. Los precios están por definirse — hoy te registramos y te asesoramos sin costo por WhatsApp.</p>
     </div>
     <div class="packs">
       <article class="pack">
+        <figure class="pack-visual" role="img" aria-label="Ejemplo visual Alta Gratuita: mención de tu negocio en el mapa LYNK"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="170" fill="#e8f0e9"/><path d="M0 52h320M0 112h320M72 0v170M178 0v170M262 0v170" stroke="#fff" stroke-width="18"/><path d="M0 52h320M0 112h320M72 0v170M178 0v170M262 0v170" stroke="#f6c453" stroke-width="3" stroke-dasharray="10 8"/><rect x="18" y="18" width="34" height="22" rx="4" fill="#cbd5e1"/><rect x="205" y="126" width="42" height="28" rx="4" fill="#cbd5e1"/><rect x="96" y="128" width="52" height="28" rx="4" fill="#dbeafe"/><circle cx="112" cy="78" r="7" fill="#94a3b8"/><circle cx="238" cy="42" r="7" fill="#94a3b8"/><path d="M178 38c-24 0-38 15-38 34 0 26 38 58 38 58s38-32 38-58c0-19-14-34-38-34z" fill="#e10600"/><circle cx="178" cy="73" r="14" fill="#fff"/><rect x="126" y="132" width="104" height="24" rx="12" fill="#111"/><text x="178" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">TU NEGOCIO</text></svg><figcaption>Así se ve · Tu mención en el mapa</figcaption></figure>
         <div class="kicker">Nivel 1</div>
         <h3>Alta Gratuita</h3>
         <span class="price-note">Gratis</span>
@@ -543,6 +551,7 @@ footer a:hover{text-decoration:underline}
         <a class="btn btn-dark" href="https://wa.me/527551049666?text=Hola%2C%20quiero%20el%20Alta%20Gratuita%20en%20LYNK%20para%20mi%20negocio" target="_blank" rel="noopener">Darme de alta</a>
       </article>
       <article class="pack">
+        <figure class="pack-visual" role="img" aria-label="Ejemplo visual Perfil Plus: tarjeta pop-up con logo, foto y botón de WhatsApp"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="170" fill="#e8f0e9"/><path d="M0 48h320M0 122h320M84 0v170M232 0v170" stroke="#fff" stroke-width="16"/><path d="M160 112l-14 24h28z" fill="#fff"/><rect x="62" y="18" width="196" height="104" rx="16" fill="#fff" stroke="#e4e4e7"/><rect x="62" y="18" width="196" height="38" rx="16" fill="#111"/><circle cx="92" cy="37" r="14" fill="#e10600"/><text x="92" y="42" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900" fill="#fff">TU</text><rect x="114" y="28" width="92" height="9" rx="4" fill="#fff"/><rect x="114" y="42" width="62" height="7" rx="3" fill="#a1a1aa"/><rect x="78" y="68" width="74" height="8" rx="4" fill="#d4d4d8"/><rect x="78" y="82" width="104" height="8" rx="4" fill="#e4e4e7"/><rect x="78" y="98" width="86" height="16" rx="8" fill="#22c55e"/><text x="121" y="110" text-anchor="middle" font-family="Arial" font-size="10" font-weight="800" fill="#fff">WhatsApp</text><circle cx="224" cy="88" r="17" fill="#fee2e2"/><path d="M224 76c-8 0-12 5-12 11 0 8 12 18 12 18s12-10 12-18c0-6-4-11-12-11z" fill="#e10600"/><circle cx="224" cy="88" r="4" fill="#fff"/></svg><figcaption>Así se ve · Pop-up con tu logo y WhatsApp</figcaption></figure>
         <div class="kicker">Nivel 2</div>
         <h3>Perfil Plus</h3>
         <span class="price-note">Precio por definir</span>
@@ -555,6 +564,7 @@ footer a:hover{text-decoration:underline}
         <a class="btn btn-ghost" href="https://wa.me/527551049666?text=Hola%2C%20me%20interesa%20el%20Perfil%20Plus%20de%20LYNK" target="_blank" rel="noopener">Consultar por WhatsApp</a>
       </article>
       <article class="pack">
+        <figure class="pack-visual" role="img" aria-label="Ejemplo visual Micrositio Pro: página propia del negocio con galería y código QR"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="170" fill="#18181b"/><rect x="104" y="10" width="112" height="150" rx="18" fill="#fff"/><rect x="104" y="10" width="112" height="42" rx="18" fill="#e10600"/><circle cx="128" cy="31" r="12" fill="#fff"/><text x="128" y="36" text-anchor="middle" font-family="Arial" font-size="11" font-weight="900" fill="#e10600">TU</text><rect x="146" y="22" width="52" height="8" rx="4" fill="#fff"/><rect x="146" y="35" width="36" height="6" rx="3" fill="#fecaca"/><rect x="116" y="62" width="88" height="34" rx="8" fill="#fde68a"/><circle cx="140" cy="79" r="10" fill="#f59e0b"/><path d="M116 96l24-18 18 12 16-10 30 16z" fill="#92400e" opacity=".55"/><rect x="116" y="104" width="52" height="7" rx="3" fill="#d4d4d8"/><rect x="116" y="116" width="72" height="7" rx="3" fill="#e4e4e7"/><rect x="116" y="132" width="54" height="17" rx="8" fill="#22c55e"/><text x="143" y="144" text-anchor="middle" font-family="Arial" font-size="9" font-weight="800" fill="#fff">Pedir</text><g fill="#111"><rect x="180" y="130" width="24" height="24" fill="#fff" stroke="#111"/><rect x="183" y="133" width="6" height="6"/><rect x="195" y="133" width="6" height="6"/><rect x="183" y="145" width="6" height="6"/><rect x="192" y="142" width="4" height="4"/><rect x="198" y="148" width="4" height="4"/></g><text x="52" y="82" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900" fill="#fff">TU</text><text x="52" y="99" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900" fill="#ff554d">PÁGINA</text><text x="268" y="82" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900" fill="#fff">QR +</text><text x="268" y="99" text-anchor="middle" font-family="Arial" font-size="11" font-weight="800" fill="#d4d4d8">tarjeta</text></svg><figcaption>Así se ve · Tu página dentro de LYNK + QR</figcaption></figure>
         <div class="kicker">Nivel 3</div>
         <h3>Micrositio Pro</h3>
         <span class="price-note">Precio por definir</span>
@@ -567,6 +577,7 @@ footer a:hover{text-decoration:underline}
         <a class="btn btn-ghost" href="https://wa.me/527551049666?text=Hola%2C%20me%20interesa%20el%20Micrositio%20Pro%20de%20LYNK" target="_blank" rel="noopener">Consultar por WhatsApp</a>
       </article>
       <article class="pack featured">
+        <figure class="pack-visual" role="img" aria-label="Ejemplo visual Premium Exclusivo: logo destacado, menú, carrito y pedido por WhatsApp"><svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="170" fill="#0a0a0a"/><circle cx="286" cy="8" r="54" fill="#e10600" opacity=".35"/><rect x="16" y="14" width="288" height="42" rx="13" fill="#fff"/><circle cx="42" cy="35" r="16" fill="#e10600"/><text x="42" y="41" text-anchor="middle" font-family="Arial" font-size="13" font-weight="900" fill="#fff">TU</text><text x="66" y="32" font-family="Arial" font-size="14" font-weight="900" fill="#111">TU LOGO DESTACADO</text><text x="66" y="48" font-family="Arial" font-size="10" font-weight="700" fill="#71717a">Primero en tu categoría</text><rect x="258" y="24" width="34" height="20" rx="10" fill="#e10600"/><text x="275" y="38" text-anchor="middle" font-family="Arial" font-size="10" font-weight="900" fill="#fff">★ 1º</text><rect x="16" y="66" width="178" height="88" rx="13" fill="#18181b" stroke="#333"/><text x="30" y="86" font-family="Arial" font-size="12" font-weight="900" fill="#fff">MENÚ A DOMICILIO</text><g font-family="Arial" font-size="11" fill="#e4e4e7"><text x="30" y="108">Platillo ejemplo</text><text x="150" y="108" font-weight="800" fill="#fff">$—</text><text x="30" y="130">Bebida ejemplo</text><text x="150" y="130" font-weight="800" fill="#fff">$—</text></g><circle cx="178" cy="104" r="8" fill="#22c55e"/><text x="178" y="108" text-anchor="middle" font-family="Arial" font-size="12" font-weight="900" fill="#fff">+</text><circle cx="178" cy="126" r="8" fill="#22c55e"/><text x="178" y="130" text-anchor="middle" font-family="Arial" font-size="12" font-weight="900" fill="#fff">+</text><rect x="206" y="66" width="98" height="88" rx="13" fill="#fff"/><text x="255" y="86" text-anchor="middle" font-family="Arial" font-size="11" font-weight="900" fill="#111">🛒 CARRITO</text><rect x="220" y="96" width="70" height="7" rx="3" fill="#d4d4d8"/><rect x="220" y="108" width="52" height="7" rx="3" fill="#e4e4e7"/><rect x="218" y="124" width="74" height="20" rx="10" fill="#22c55e"/><text x="255" y="138" text-anchor="middle" font-family="Arial" font-size="10" font-weight="900" fill="#fff">WhatsApp</text></svg><figcaption>Así se ve · Logo 1º + menú, carrito y comanda</figcaption></figure>
         <div class="kicker">Nivel 4 · Presencia destacada</div>
         <h3>Premium Exclusivo</h3>
         <span class="price-note">Precio por definir</span>
@@ -575,6 +586,7 @@ footer a:hover{text-decoration:underline}
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Posición prioritaria en el mapa</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Banner / spotlight</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Enfoque comercial y estratégico</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Logo destacado + domicilio: menú, carrito y comanda por WhatsApp</li>
         </ul>
         <a class="btn btn-red" href="https://wa.me/527551049666?text=Hola%2C%20me%20interesa%20el%20Premium%20Exclusivo%20de%20LYNK" target="_blank" rel="noopener">Consultar por WhatsApp</a>
       </article>
