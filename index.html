@@ -275,6 +275,47 @@ footer a:hover{text-decoration:underline}
 .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#e10600;color:#fff;font-weight:900}
 .sheet-actions{grid-template-columns:1fr 1fr}
 .sheet-actions .wide{grid-column:1/-1}
+
+/* Primera parte: destacados de pago + categorías prioritarias */
+.discovery{padding:22px 0 2px;scroll-margin-top:76px}
+.premium-strip{background:#070707;color:#fff;border:1px solid #262626;border-radius:20px;padding:16px;overflow:hidden;position:relative}
+.premium-strip:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 0,rgba(225,6,0,.34),transparent 34%),linear-gradient(120deg,transparent,rgba(255,255,255,.045));pointer-events:none}
+.premium-head{position:relative;display:flex;justify-content:space-between;gap:14px;align-items:end;margin-bottom:12px}
+.premium-head h2{margin:0;font-size:20px;letter-spacing:-.02em}.premium-head p{margin:2px 0 0;color:#c9c9cf;font-size:13px}
+.premium-kicker{color:#ff554d;font-size:10.5px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.premium-rail{position:relative;display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.premium-tile{scroll-snap-align:start;flex:0 0 142px;min-height:118px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:16px;padding:10px;text-align:left;cursor:pointer;font:inherit;text-decoration:none}
+.premium-tile:hover,.premium-tile:focus-visible{border-color:#ff554d;outline:2px solid rgba(225,6,0,.35)}
+.premium-logo{height:58px;background:#fff;border-radius:11px;display:grid;place-items:center;overflow:hidden;color:#111;font-size:25px;font-weight:900}
+.premium-logo img{width:100%;height:100%;object-fit:contain;padding:5px}.premium-logo img.photo{object-fit:cover;padding:0}
+.premium-tile strong{display:block;margin-top:8px;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.premium-tile span{display:block;color:#c9c9cf;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.premium-cta{flex-basis:230px;background:var(--red);border-color:var(--red)}
+.premium-cta strong{font-size:17px;white-space:normal}.premium-cta span{color:#ffe1df;white-space:normal;line-height:1.35}
+.category-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin:26px 0 12px}
+.category-head h2{margin:0;font-size:clamp(25px,5vw,38px);line-height:1.02;letter-spacing:-.03em}.category-head p{margin:6px 0 0;color:var(--ink2);max-width:620px}
+.category-all{flex:none;border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:999px;padding:0 14px;font-weight:800;cursor:pointer}
+.category-all[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:680px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px){.category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.cat-card.featured{grid-column:span 2}}
+.cat-card{position:relative;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:13px;cursor:pointer;font:inherit;min-height:112px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.cat-card:hover{border-color:var(--line2);transform:translateY(-1px)}
+.cat-card[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat-card[aria-pressed="true"] .cat-tag,.cat-card[aria-pressed="true"] .cat-count{color:inherit;opacity:.78}
+.cat-card.featured{grid-column:span 2;background:linear-gradient(125deg,#160302,#3d0503 58%,#e10600);color:#fff;border-color:#7f1d1d;min-height:132px}
+.cat-card.featured .cat-tag{color:#ffe1df}.cat-card.featured .cat-count{background:rgba(255,255,255,.16);color:#fff}
+.cat-card.featured[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.cat-icon{width:38px;height:38px;border-radius:11px;background:var(--red-soft);color:var(--red);display:grid;place-items:center}
+.cat-card.featured .cat-icon{background:#fff;color:var(--red)}
+.cat-icon svg{width:22px;height:22px}
+.cat-name{font-weight:900;line-height:1.12;letter-spacing:-.01em}
+.cat-tag{font-size:11.5px;line-height:1.3;color:var(--muted)}
+.cat-count{align-self:flex-start;margin-top:auto;background:var(--chip);color:var(--ink2);border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800}
+.biz-thumb img.logo{object-fit:contain;background:#fff;padding:7px}
+.biz-card.paid{border-color:color-mix(in srgb,var(--red) 38%,var(--line))}
+.plan-badge{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;vertical-align:2px;margin-left:5px}
+.plan-badge.premium{background:var(--red);color:#fff}
 </style>
 </head>
 <body>
@@ -309,10 +350,32 @@ footer a:hover{text-decoration:underline}
 </section>
 <img class="watermark" id="watermarkLogo" alt="" aria-hidden="true">
 <main class="wrap" id="directorio">
+<section class="discovery" id="categorias" aria-label="Negocios destacados y categorías">
+  <div class="premium-strip" aria-label="Negocios Premium y Plus destacados">
+    <div class="premium-head"><div><div class="premium-kicker">Premium · Plus · Micrositio Pro</div><h2>Logos destacados en LYNK</h2><p>Los negocios que invierten en su presencia aparecen primero, con su logo al frente.</p></div></div>
+    <div class="premium-rail" id="premiumRail"></div>
+  </div>
+  <div class="category-head"><div><h2>¿Qué buscas hoy?</h2><p>Primero lo que más se pide: comida y servicio a domicilio. Toca una categoría y el mapa se filtra al instante.</p></div><button class="category-all" type="button" data-category="all" aria-pressed="true">Ver todos</button></div>
+  <div class="category-grid" role="group" aria-label="Categorías importantes">
+<button class="cat-card featured" type="button" data-category="comida-domicilio" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17h6l3-7h3l2 7M14 6h3l2 4"/></svg></span><span class="cat-name">Comida a domicilio</span><span class="cat-tag">Pide directo al negocio por WhatsApp</span><span class="cat-count" data-cat-count="comida-domicilio">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="comida-llevar" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="cat-name">Comida para llevar</span><span class="cat-tag">Ordena y recoge sin esperar</span><span class="cat-count" data-cat-count="comida-llevar">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="restaurantes" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M5 17a7 7 0 0 1 14 0M12 10V8M10 8h4M3 20h18"/></svg></span><span class="cat-name">Restaurantes</span><span class="cat-tag">Para comer ahí o pedir menú</span><span class="cat-count" data-cat-count="restaurantes">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="taquerias" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0Z"/><path d="M7 11c1-2 3-2 4 0 1-2 3-2 4 0 1-2 2-2 3 0M3 19h18"/></svg></span><span class="cat-name">Taquerías</span><span class="cat-tag">Tacos y antojitos cerca de ti</span><span class="cat-count" data-cat-count="taquerias">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="farmacias-domicilio" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg></span><span class="cat-name">Farmacias a domicilio</span><span class="cat-tag">Pregunta por entrega en tu zona</span><span class="cat-count" data-cat-count="farmacias-domicilio">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="abarrotes" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-2 10H6L4 9Z"/><path d="M8 9l3-5M16 9l-3-5M9 13v3M15 13v3"/></svg></span><span class="cat-name">Abarrotes</span><span class="cat-tag">Minisúper y tiendas de la esquina</span><span class="cat-count" data-cat-count="abarrotes">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="motos-talleres" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a4 4 0 0 0-5 5L4 16l4 4 5-5a4 4 0 0 0 5-5l-3 3-3-1-1-3 3-3Z"/></svg></span><span class="cat-name">Motos y talleres</span><span class="cat-tag">Diagnóstico, servicio y refacciones</span><span class="cat-count" data-cat-count="motos-talleres">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="salud" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/><path d="M5 12h4l2-3 2 5 2-2h4"/></svg></span><span class="cat-name">Salud</span><span class="cat-tag">Clínicas, dentistas y cuidado</span><span class="cat-count" data-cat-count="salud">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="hoteles" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5h10v16M15 10h4v11M3 21h18M8 9h3M8 13h3M8 17h3"/></svg></span><span class="cat-name">Hoteles</span><span class="cat-tag">Hospedaje para visita y descanso</span><span class="cat-count" data-cat-count="hoteles">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="servicios-hogar" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></span><span class="cat-name">Servicios para el hogar</span><span class="cat-tag">Plomería, luz, limpieza y más</span><span class="cat-count" data-cat-count="servicios-hogar">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="belleza" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 9.5 20 19M8.5 14.5 20 5"/></svg></span><span class="cat-name">Belleza</span><span class="cat-tag">Salones, barberías y spa</span><span class="cat-count" data-cat-count="belleza">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="turismo" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 5-4 1 2-5 4-1Z"/></svg></span><span class="cat-name">Turismo</span><span class="cat-tag">Tours, lanchas y experiencias</span><span class="cat-count" data-cat-count="turismo">0 negocios</span></button>
+<button class="cat-card" type="button" data-category="comercios" aria-pressed="false"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 6l2-3h14l2 3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM9 20v-6h6v6"/></svg></span><span class="cat-name">Comercios</span><span class="cat-tag">Tiendas y negocios locales</span><span class="cat-count" data-cat-count="comercios">0 negocios</span></button>
+  </div>
+</section>
   <!-- HERO -->
   <section class="hero">
-    <h1>Encuentra negocios en <em>Ixtapa-Zihuatanejo</em>, directo en el mapa.</h1>
-    <p>Directorio visual y ligero: abre rápido, incluso con poca señal. Toca un marcador y ves la ficha del negocio al instante.</p>
+    <h1>Comida, servicios y negocios en <em>Ixtapa-Zihuatanejo</em>, directo en el mapa.</h1>
+    <p>Directorio visual y ligero: abre rápido, incluso con poca señal. Elige categoría, toca un marcador y pide o contacta al negocio al instante.</p>
     <div class="meta-row">
       <span class="meta-pill"><span class="dot"></span> Mapa ligero — carga rápida</span>
       <span class="meta-pill"><span class="dot red"></span> 1 negocio verificado</span>
@@ -579,7 +642,7 @@ footer a:hover{text-decoration:underline}
 
   var brandLogo=document.querySelector('.brand-logo');
   if(brandLogo){document.getElementById('coverLogo').src=brandLogo.src;document.getElementById('watermarkLogo').src=brandLogo.src;}
-  document.querySelectorAll('[data-cover-city]').forEach(function(b){b.addEventListener('click',function(){setCity(b.getAttribute('data-cover-city'));document.getElementById('directorio').scrollIntoView({behavior:'smooth'});});});
+  document.querySelectorAll('[data-cover-city]').forEach(function(b){b.addEventListener('click',function(){setCity(b.getAttribute('data-cover-city'));document.getElementById('categorias').scrollIntoView({behavior:'smooth'});});});
   var bizGrid=document.getElementById('bizGrid'), emptyState=document.getElementById('emptyState'),
       cityEmpty=document.getElementById('cityEmpty'), resultsTitle=document.getElementById('resultsTitle'),
       resultsCount=document.getElementById('resultsCount'), mapBadge=document.getElementById('mapBadgeText'),
@@ -593,6 +656,41 @@ footer a:hover{text-decoration:underline}
   function citySlug(v){v=catSlug(v||'ixtapa'); if(v.indexOf('lazaro')!==-1) return 'lazaro'; if(v.indexOf('acapulco')!==-1) return 'acapulco'; return 'ixtapa';}
   function planScore(b){var p=catSlug(b.plan||''); if(p.indexOf('premium')!==-1||p.indexOf('exclusivo')!==-1) return 3; if(p.indexOf('micrositio')!==-1||p.indexOf('pro')!==-1) return 2; if(p.indexOf('plus')!==-1) return 1; return 0;}
   function isPremium(b){return planScore(b)>=3;}
+
+  function planLabel(b){var s=planScore(b);return s>=3?'Premium':s===2?'Micrositio Pro':s===1?'Plus':'';}
+  var CATEGORY_DEFS=[
+    {id:'comida-domicilio',label:'Comida a domicilio'},{id:'comida-llevar',label:'Comida para llevar'},
+    {id:'restaurantes',label:'Restaurantes'},{id:'taquerias',label:'Taquerías'},
+    {id:'farmacias-domicilio',label:'Farmacias a domicilio'},{id:'abarrotes',label:'Abarrotes'},
+    {id:'motos-talleres',label:'Motos y talleres'},{id:'salud',label:'Salud'},{id:'hoteles',label:'Hoteles'},
+    {id:'servicios-hogar',label:'Servicios para el hogar'},{id:'belleza',label:'Belleza'},
+    {id:'turismo',label:'Turismo'},{id:'comercios',label:'Comercios'}];
+  function normText(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function bizText(b){return normText([b.nombre,b.categoria_nombre,b.desc_corta,b.descripcion,b.menu,b.otro,b.zona].join(' '));}
+  function hasAny(t,words){return words.some(function(w){return t.indexOf(w)!==-1;});}
+  function matchesCategory(b,id){
+    if(id==='all') return true;
+    var t=bizText(b), base=catSlug(b.categoria_nombre||''), menu=!!String(b.menu||'').trim();
+    var food=base==='restaurantes'||menu||hasAny(t,['comida','restaurante','taqueria','tacos','pizza','hamburguesa','mariscos','cocina','antojitos','tortas','sushi','pollo','carnitas','birria','pozole','menu']);
+    var delivery=hasAny(t,['a domicilio','domicilio','delivery','reparto','entrega a','envio a','envios','llevamos']);
+    switch(id){
+      case 'comida-domicilio': return delivery&&food;
+      case 'comida-llevar': return menu||base==='restaurantes'||hasAny(t,['para llevar','take away','ordena y recoge','pick up','taqueria','tacos']);
+      case 'restaurantes': return base==='restaurantes'||hasAny(t,['restaurante','restaurant','mariscos','pizzeria','cocina']);
+      case 'taquerias': return hasAny(t,['taqueria','tacos al pastor','tacos de','tacos ']);
+      case 'farmacias-domicilio': return hasAny(t,['farmacia','farmacias','medicamento']);
+      case 'abarrotes': return hasAny(t,['abarrotes','minisuper','mini super','supermercado','tienda de la esquina']);
+      case 'motos-talleres': return base==='automotriz'||hasAny(t,['moto','motocicleta','taller','mecanico','refacciones','llantera']);
+      case 'salud': return base==='salud'||hasAny(t,['farmacia','clinica','dentista','medico','veterinaria','laboratorio','optica']);
+      case 'hoteles': return base==='hoteles'||hasAny(t,['hotel','hostal','bungalow','hospedaje','suites']);
+      case 'servicios-hogar': return hasAny(t,['plomer','electricista','cerrajero','limpieza','jardineria','albanil','pintor','fumigacion','aire acondicionado','servicios para el hogar','mantenimiento del hogar']);
+      case 'belleza': return base==='belleza'||hasAny(t,['salon de belleza','barberia','estetica','unas','spa','peluqueria']);
+      case 'turismo': return base==='turismo'||hasAny(t,['tour','tours','lancha','buceo','pesca deportiva','excursion','renta de yate']);
+      case 'comercios': return base==='comercios'||hasAny(t,['abarrotes','minisuper','mini super','tienda','ferreteria','papeleria','ropa','comercio']);
+      default: return base===id;
+    }
+  }
+  function categoryLabel(id){var d=CATEGORY_DEFS.filter(function(x){return x.id===id;})[0];return d?d.label:'Negocios';}
   function waLink(b){var n=String(b.wa||b.tel||'').replace(/\D/g,''); if(n.length===10)n='52'+n; if(n.length<12)n=WA; return 'https://wa.me/'+n+'?text='+encodeURIComponent('Hola, quiero información de '+b.nombre+' en LYNK');}
   function imgSrc(b){return b.logo||b.foto||(Array.isArray(b.galeria)&&b.galeria[0])||'';}
 
@@ -622,10 +720,10 @@ footer a:hover{text-decoration:underline}
   }
   function cardHTML(b,i){
     var search=(b.nombre+' '+(b.categoria_nombre||'')+' '+(b.zona||'')+' '+(b.desc_corta||'')).toLowerCase();
-    var img=imgSrc(b), thumb=img?'<img src="'+esc(img)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="initial">'+esc((b.nombre||'L').trim().charAt(0).toUpperCase())+'</span>';
-    return '<article class="biz-card'+(isPremium(b)?' premium':'')+'" tabindex="0" role="button" aria-label="Ver ficha de '+esc(b.nombre)+'" data-i="'+i+'" data-cat="'+esc(catSlug(b.categoria_nombre))+'" data-name="'+esc(search)+'">'
+    var img=imgSrc(b), thumb=img?'<img class="'+(b.logo?'logo':'')+'" src="'+esc(img)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'<span class="initial">'+esc((b.nombre||'L').trim().charAt(0).toUpperCase())+'</span>';
+    return '<article class="biz-card'+(planScore(b)>=1?' paid':'')+(isPremium(b)?' premium':'')+'" tabindex="0" role="button" aria-label="Ver ficha de '+esc(b.nombre)+'" data-i="'+i+'" data-cat="'+esc(catSlug(b.categoria_nombre))+'" data-name="'+esc(search)+'">'
       +'<span class="biz-thumb">'+thumb+'<span class="biz-num">'+(i+1)+'</span></span>'
-      +'<span class="biz-body"><span class="biz-top" style="display:flex"><span style="min-width:0"><h3>'+esc(b.nombre)+(isPremium(b)?'<span class="premium-badge">Premium</span>':'')+'</h3><div class="biz-cat">'+esc(b.categoria_nombre||'Negocio')+(b.zona?' · '+esc(b.zona):'')+'</div></span></span>'
+      +'<span class="biz-body"><span class="biz-top" style="display:flex"><span style="min-width:0"><h3>'+esc(b.nombre)+(planScore(b)>=1?'<span class="plan-badge'+(isPremium(b)?' premium':'')+'">'+planLabel(b)+'</span>':'')+'</h3><div class="biz-cat">'+esc(b.categoria_nombre||'Negocio')+(b.zona?' · '+esc(b.zona):'')+'</div></span></span>'
       +'<p class="biz-desc">'+esc(b.desc_corta||b.descripcion||'')+'</p>'
       +'<span class="biz-meta" style="display:flex"><div>'+esc(hours(b))+'</div><div>'+esc(b.zona||addr(b))+'</div></span>'
       +'<span class="biz-actions" style="display:flex"><span class="btn btn-dark btn-sm" style="flex:1">Ver ficha</span><a class="btn btn-red btn-sm" href="'+waLink(b)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">WhatsApp</a></span></span></article>';
@@ -633,19 +731,43 @@ footer a:hover{text-decoration:underline}
   function inCity(){return businesses.filter(function(b){return citySlug(b.ciudad)===currentCity;});}
   function visible(){
     return inCity().filter(function(b){
-      var okF=currentFilter==='all'||catSlug(b.categoria_nombre)===currentFilter;
-      var hay=(b.nombre+' '+(b.categoria_nombre||'')+' '+(b.zona||'')+' '+(b.desc_corta||'')+' '+(b.descripcion||'')).toLowerCase();
-      return okF&&(!searchTerm||hay.indexOf(searchTerm)!==-1);
+      var labels=CATEGORY_DEFS.filter(function(d){return matchesCategory(b,d.id);}).map(function(d){return d.label;}).join(' ');
+      var hay=normText(b.nombre+' '+(b.categoria_nombre||'')+' '+(b.zona||'')+' '+(b.desc_corta||'')+' '+(b.descripcion||'')+' '+labels);
+      return matchesCategory(b,currentFilter)&&(!searchTerm||hay.indexOf(normText(searchTerm))!==-1);
     }).sort(function(a,b){return planScore(b)-planScore(a)||(!!b.destacado)-(!!a.destacado)||String(a.nombre).localeCompare(String(b.nombre),'es');});
   }
+  function renderPremium(){
+    var rail=document.getElementById('premiumRail'); if(!rail) return;
+    var paid=inCity().filter(function(b){return planScore(b)>=1;})
+      .sort(function(a,b){return planScore(b)-planScore(a)||String(a.nombre).localeCompare(String(b.nombre),'es');}).slice(0,12);
+    var cta='<a class="premium-tile premium-cta" href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hola, quiero mi logo destacado en la primera parte de LYNK en '+cityNames[currentCity])+'" target="_blank" rel="noopener"><strong>Tu logo aquí</strong><span>Premium, Plus y Micrositio Pro aparecen primero en '+esc(cityNames[currentCity])+'. Toca para anunciarte.</span></a>';
+    rail.innerHTML=paid.map(function(b){
+      var img=b.logo||b.foto||'', visual=img?'<img class="'+(b.logo?'':'photo')+'" src="'+esc(img)+'" alt="Logo de '+esc(b.nombre)+'" loading="lazy" decoding="async" onerror="this.remove()">':esc((b.nombre||'L').trim().charAt(0).toUpperCase());
+      return '<button class="premium-tile" type="button" data-premium-slug="'+esc(b.slug||b.nombre)+'"><span class="premium-logo">'+visual+'</span><strong>'+esc(b.nombre)+'</strong><span>'+esc(planLabel(b))+' · '+esc(b.categoria_nombre||'Negocio')+'</span></button>';
+    }).join('')+cta;
+    rail.querySelectorAll('[data-premium-slug]').forEach(function(tile){
+      tile.addEventListener('click',function(){
+        var b=paid.filter(function(x){return String(x.slug||x.nombre)===tile.getAttribute('data-premium-slug');})[0];
+        if(b) openSheet(b);
+      });
+    });
+  }
   function renderFilters(){
-    var counts={}, total=0;
-    inCity().forEach(function(b){var k=catSlug(b.categoria_nombre||'otros');counts[k]=(counts[k]||0)+1;total++;});
-    if(currentFilter!=='all'&&!counts[currentFilter]) currentFilter='all';
-    var labels={}; inCity().forEach(function(b){labels[catSlug(b.categoria_nombre||'otros')]=b.categoria_nombre||'Otros';});
+    var city=inCity(), total=city.length;
+    CATEGORY_DEFS.forEach(function(d){
+      var n=city.filter(function(b){return matchesCategory(b,d.id);}).length;
+      document.querySelectorAll('[data-cat-count="'+d.id+'"]').forEach(function(el){el.textContent=n+(n===1?' negocio':' negocios');});
+    });
+    document.querySelectorAll('[data-category]').forEach(function(btn){
+      btn.setAttribute('aria-pressed',btn.getAttribute('data-category')===currentFilter?'true':'false');
+    });
+    var quick=CATEGORY_DEFS.filter(function(d){
+      return d.id===currentFilter||city.some(function(b){return matchesCategory(b,d.id);});
+    });
     var html='<button class="fbtn" data-filter="all" aria-pressed="'+(currentFilter==='all')+'">Todos <span class="cnt">· '+total+'</span></button>';
-    Object.keys(counts).sort(function(a,b){return labels[a].localeCompare(labels[b],'es');}).forEach(function(k){
-      html+='<button class="fbtn" data-filter="'+esc(k)+'" aria-pressed="'+(currentFilter===k)+'">'+esc(labels[k])+' <span class="cnt">· '+counts[k]+'</span></button>';
+    quick.forEach(function(d){
+      var n=city.filter(function(b){return matchesCategory(b,d.id);}).length;
+      html+='<button class="fbtn" data-filter="'+d.id+'" aria-pressed="'+(currentFilter===d.id)+'">'+esc(d.label)+' <span class="cnt">· '+n+'</span></button>';
     });
     document.getElementById('filters').innerHTML=html;
     document.querySelectorAll('.fbtn').forEach(function(btn){btn.addEventListener('click',function(){currentFilter=btn.getAttribute('data-filter');shown=PAGE_SIZE;applyState();});});
@@ -653,10 +775,11 @@ footer a:hover{text-decoration:underline}
       var c=btn.getAttribute('data-city'), n=businesses.filter(function(b){return citySlug(b.ciudad)===c;}).length;
       var span=btn.querySelector('span'); if(span) span.textContent=n+(n===1?' negocio':' negocios')+(n?' · Activo':' · Muy pronto');
     });
+    renderPremium();
   }
   function applyState(){
     renderFilters();
-    resultsTitle.textContent='Negocios en '+cityNames[currentCity];
+    resultsTitle.textContent=(currentFilter==='all'?'Negocios':categoryLabel(currentFilter))+' en '+cityNames[currentCity];
     var cityList=inCity(), list=visible(), page=list.slice(0,shown);
     var loadWrap=document.getElementById('loadMoreWrap'), loadBtn=document.getElementById('loadMoreBtn');
     if(!cityList.length){
@@ -709,10 +832,9 @@ footer a:hover{text-decoration:underline}
   function setCity(c){currentCity=c;shown=PAGE_SIZE;currentFilter='all';cityBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-city')===c?'true':'false');});applyState();}
   cityBtns.forEach(function(btn){btn.addEventListener('click',function(){setCity(btn.getAttribute('data-city'));document.querySelector('.map-section').scrollIntoView({behavior:'smooth',block:'start'});});});
   document.getElementById('backToIxtapa').addEventListener('click',function(){setCity('ixtapa');});
-  document.querySelectorAll('.fbtn').forEach(function(btn){btn.addEventListener('click',function(){
-    document.querySelectorAll('.fbtn').forEach(function(b){b.setAttribute('aria-pressed','false');});
-    btn.setAttribute('aria-pressed','true'); currentFilter=btn.getAttribute('data-filter');
-    if(currentCity!=='ixtapa') setCity('ixtapa'); else applyState();
+  document.querySelectorAll('[data-category]').forEach(function(btn){btn.addEventListener('click',function(){
+    currentFilter=btn.getAttribute('data-category'); shown=PAGE_SIZE; applyState();
+    document.querySelector('.map-section').scrollIntoView({behavior:'smooth',block:'start'});
   });});
   document.getElementById('searchInput').addEventListener('input',function(e){
     searchTerm=e.target.value.trim().toLowerCase();shown=PAGE_SIZE;
