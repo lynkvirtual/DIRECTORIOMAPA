@@ -90,6 +90,14 @@ img{max-width:100%; display:block}
 .search-box svg{flex:none; color:var(--muted)}
 .search-box input{flex:1; border:0; background:transparent; font-size:16px; color:var(--ink); outline:none; min-height:48px; min-width:0}
 .search-box input::placeholder{color:var(--muted)}
+.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:12px}
+.filter-field{display:grid;gap:5px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.filter-field select{width:100%;min-height:46px;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;padding:0 10px}
+.filter-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;flex-wrap:wrap}
+.filter-summary{font-size:13px;font-weight:700;color:var(--muted)}
+.clear-filters{border:1px solid var(--red);background:transparent;color:var(--red);font-weight:800;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.clear-filters:disabled{opacity:.4;cursor:default}
+@media(min-width:900px){.filter-grid{grid-template-columns:repeat(4,1fr)}}
 .filters{display:flex; flex-wrap:wrap; gap:8px; padding-top:12px}
 .fbtn{flex:none; border:1px solid var(--line2); background:var(--surface); color:var(--ink2); font-weight:700; font-size:13.5px; padding:0 14px; border-radius:999px; cursor:pointer; min-height:40px}
 .fbtn[aria-pressed="true"]{background:var(--red); border-color:var(--red); color:#fff}
@@ -474,8 +482,15 @@ footer a:hover{text-decoration:underline}
     <div class="toolbar">
       <label class="search-box">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="searchInput" type="search" placeholder="Buscar negocio, categoría o zona…" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="Buscar por nombre, giro, colonia o zona…" aria-label="Buscar por nombre, giro, colonia o zona" autocomplete="off">
       </label>
+      <div class="filter-grid" aria-label="Filtros del directorio">
+        <label class="filter-field">Ciudad<select id="filterCity" aria-label="Filtrar por ciudad"><option value="ixtapa">Ixtapa-Zihuatanejo</option><option value="lazaro">Lázaro Cárdenas</option><option value="acapulco">Acapulco</option></select></label>
+        <label class="filter-field">Colonia / zona<select id="filterZone" aria-label="Filtrar por colonia o zona"><option value="all">Todas las colonias</option></select></label>
+        <label class="filter-field">Giro / categoría<select id="filterCategory" aria-label="Filtrar por giro o categoría"><option value="all">Todos los giros</option></select></label>
+        <label class="filter-field">Domicilio / servicios<select id="filterDelivery" aria-label="Filtrar por domicilio o servicios"><option value="all">Todo</option><option value="domicilio">A domicilio</option><option value="comida-domicilio">Comida a domicilio</option><option value="servicios-domicilio">Servicios en tu casa</option><option value="comida-llevar">Comida para llevar</option></select></label>
+      </div>
+      <div class="filter-actions"><span class="filter-summary" id="filterSummary" aria-live="polite"></span><button type="button" class="clear-filters" id="clearFilters">Limpiar filtros</button></div>
       <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría">
         <button class="fbtn" data-filter="all" aria-pressed="true">Todos <span class="cnt">· 1</span></button>
         <button class="fbtn" data-filter="comercios" aria-pressed="false">Comercios <span class="cnt">· 1</span></button>
@@ -746,7 +761,7 @@ footer a:hover{text-decoration:underline}
   // Fallback verificado: se muestra si Supabase/CDN no responde; se reemplaza con datos en vivo.
   var MOTORCYCLE_SPECIALIST={nombre:'Motorcycle Specialist',slug:'motorcycle-specialist',categoria_nombre:'Automotriz',ciudad:'zihuatanejo',plan:'gratis',destacado:false,desc_corta:'Diagnóstico, mantenimiento y reparación de motocicletas a domicilio.',descripcion:'Taller de motos a domicilio en Ixtapa-Zihuatanejo. Diagnóstico, mantenimiento preventivo y correctivo, frenos, suspensión, sistema eléctrico y transmisión.',dir:'Servicio a domicilio en Ixtapa-Zihuatanejo',zona:'Ixtapa-Zihuatanejo',wa:WA};
   var businesses=[MOTORCYCLE_SPECIALIST,{nombre:'Minisuper Morrocoy',slug:'minisuper-morrocoy',categoria_nombre:'Comercios',ciudad:'zihuatanejo',plan:'gratis',destacado:true,desc_corta:'Minisuper, ventas de abarrotes artículos de primera necesidad.',dir:'Av. Paseo de los Viveros 100, Col. El Hujal',zona:'El Hujal',lat:17.67013,lng:-101.591846,abre:'09:00',cierra:'23:00'}];
-  var currentCity='ixtapa', currentFilter='all', searchTerm='', PAGE_SIZE=24, shown=PAGE_SIZE;
+  var currentCity='ixtapa', currentFilter='all', currentZone='all', currentDelivery='all', searchTerm='', PAGE_SIZE=24, shown=PAGE_SIZE;
   var cityNames={ixtapa:'Ixtapa-Zihuatanejo',lazaro:'Lázaro Cárdenas',acapulco:'Acapulco'};
 
   var brandLogo=document.querySelector('.brand-logo');
@@ -965,11 +980,22 @@ footer a:hover{text-decoration:underline}
       +'<span class="biz-actions" style="display:flex"><span class="btn btn-dark btn-sm" style="flex:1">'+(isFood(b)?'Ver menú y pedir':'Ver ficha')+'</span><a class="btn btn-red btn-sm" href="'+waLink(b)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">WhatsApp</a></span></span></article>';
   }
   function inCity(){return businesses.filter(function(b){return citySlug(b.ciudad)===currentCity;});}
+  function zoneOf(b){
+    var z=String(b.colonia||b.zona||'').trim();
+    if(z) return z;
+    var m=String(b.dir||b.direccion||'').match(/(?:Col\.|Colonia)\s+([^,]+)/i);
+    return m?m[1].trim():'';
+  }
+  function matchesDelivery(b){
+    if(currentDelivery==='all') return true;
+    if(currentDelivery==='domicilio') return matchesCategory(b,'comida-domicilio')||matchesCategory(b,'servicios-domicilio');
+    return matchesCategory(b,currentDelivery);
+  }
   function visible(){
     return inCity().filter(function(b){
       var labels=CATEGORY_DEFS.filter(function(d){return matchesCategory(b,d.id);}).map(function(d){return d.label;}).join(' ');
-      var hay=normText(b.nombre+' '+(b.categoria_nombre||'')+' '+(b.zona||'')+' '+(b.desc_corta||'')+' '+(b.descripcion||'')+' '+labels);
-      return matchesCategory(b,currentFilter)&&(!searchTerm||hay.indexOf(normText(searchTerm))!==-1);
+      var hay=normText(b.nombre+' '+(b.categoria_nombre||'')+' '+zoneOf(b)+' '+(b.ciudad||'')+' '+(b.dir||b.direccion||'')+' '+(b.desc_corta||'')+' '+(b.descripcion||'')+' '+labels);
+      return matchesCategory(b,currentFilter)&&matchesDelivery(b)&&(currentZone==='all'||normText(zoneOf(b))===currentZone)&&(!searchTerm||hay.indexOf(normText(searchTerm))!==-1);
     }).sort(function(a,b){return planScore(b)-planScore(a)||(!!b.destacado)-(!!a.destacado)||String(a.nombre).localeCompare(String(b.nombre),'es');});
   }
   function renderPremium(){
@@ -990,6 +1016,18 @@ footer a:hover{text-decoration:underline}
   }
   function renderFilters(){
     var city=inCity(), total=city.length;
+    var zones={}; city.forEach(function(b){var z=zoneOf(b); if(z) zones[normText(z)]=z;});
+    if(currentZone!=='all'&&!zones[currentZone]) currentZone='all';
+    var zsel=document.getElementById('filterZone');
+    if(zsel) zsel.innerHTML='<option value="all">Todas las colonias · '+total+'</option>'+Object.keys(zones).sort().map(function(k){
+      var n=city.filter(function(b){return normText(zoneOf(b))===k;}).length;
+      return '<option value="'+esc(k)+'"'+(currentZone===k?' selected':'')+'>'+esc(zones[k])+' · '+n+'</option>';}).join('');
+    var csel=document.getElementById('filterCategory');
+    if(csel) csel.innerHTML='<option value="all">Todos los giros · '+total+'</option>'+CATEGORY_DEFS.map(function(d){
+      var n=city.filter(function(b){return matchesCategory(b,d.id);}).length;
+      return '<option value="'+d.id+'"'+(currentFilter===d.id?' selected':'')+'>'+esc(d.label)+' · '+n+'</option>';}).join('');
+    var citySel=document.getElementById('filterCity'); if(citySel) citySel.value=currentCity;
+    var dsel=document.getElementById('filterDelivery'); if(dsel) dsel.value=currentDelivery;
     CATEGORY_DEFS.forEach(function(d){
       var n=city.filter(function(b){return matchesCategory(b,d.id);}).length;
       document.querySelectorAll('[data-cat-count="'+d.id+'"]').forEach(function(el){el.textContent=n+(n===1?' negocio':' negocios');});
@@ -1021,7 +1059,7 @@ footer a:hover{text-decoration:underline}
     if(!cityList.length){
       bizGrid.classList.add('hidden'); emptyState.classList.add('hidden'); cityEmpty.classList.remove('hidden'); loadWrap.classList.add('hidden');
       document.getElementById('cityEmptyTitle').textContent=cityNames[currentCity]+' aún no tiene negocios en LYNK';
-      resultsCount.textContent='0 resultados'; mapBadge.textContent=cityNames[currentCity]+' — próximamente';
+      resultsCount.textContent='0 resultados'; document.getElementById('filterSummary').textContent='0 resultados en '+cityNames[currentCity]; document.getElementById('clearFilters').disabled=!(searchTerm||currentZone!=='all'||currentFilter!=='all'||currentDelivery!=='all'); mapBadge.textContent=cityNames[currentCity]+' — próximamente';
       if(mapEl) mapEl.style.opacity='.35'; if(pinBtn&&!map) pinBtn.style.display='none';
       renderMarkers([]); return;
     }
@@ -1032,7 +1070,10 @@ footer a:hover{text-decoration:underline}
     emptyState.classList.toggle('hidden',!!list.length);
     loadWrap.classList.toggle('hidden',shown>=list.length);
     loadBtn.textContent='Cargar más negocios ('+Math.min(PAGE_SIZE,list.length-shown)+' de '+(list.length-shown)+' restantes)';
-    resultsCount.textContent=list.length?('Mostrando '+page.length+' de '+list.length):'0 resultados';
+    resultsCount.textContent=list.length?('Mostrando '+page.length+' de '+list.length+' resultados'):'0 resultados';
+    var active=[]; if(searchTerm)active.push('“'+searchTerm+'”'); if(currentZone!=='all')active.push('colonia/zona'); if(currentFilter!=='all')active.push(categoryLabel(currentFilter)); if(currentDelivery!=='all')active.push(document.getElementById('filterDelivery').selectedOptions[0].textContent);
+    document.getElementById('filterSummary').textContent=list.length+' resultado'+(list.length===1?'':'s')+' en '+cityNames[currentCity]+(active.length?' · Filtros: '+active.join(' + '):' · Sin filtros');
+    document.getElementById('clearFilters').disabled=!active.length;
     mapBadge.textContent=cityNames[currentCity]+' — '+list.length+(list.length===1?' marcador':' marcadores');
     if(pinBtn&&!map) pinBtn.style.display=list.length?'flex':'none';
     bizGrid.querySelectorAll('.biz-card').forEach(function(card){
@@ -1066,7 +1107,7 @@ footer a:hover{text-decoration:underline}
   if(pinBtn) pinBtn.addEventListener('click',function(){openSheet(businesses[0]);});
   // Cities / filters / search
   var cityBtns=document.querySelectorAll('.city-btn');
-  function setCity(c){currentCity=c;shown=PAGE_SIZE;currentFilter='all';cityBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-city')===c?'true':'false');});applyState();}
+  function setCity(c){currentCity=c;shown=PAGE_SIZE;currentZone='all';cityBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-city')===c?'true':'false');});applyState();}
   cityBtns.forEach(function(btn){btn.addEventListener('click',function(){setCity(btn.getAttribute('data-city'));document.querySelector('.map-section').scrollIntoView({behavior:'smooth',block:'start'});});});
   document.getElementById('backToIxtapa').addEventListener('click',function(){setCity('ixtapa');});
   document.querySelectorAll('[data-category]').forEach(function(btn){btn.addEventListener('click',function(){
@@ -1076,6 +1117,13 @@ footer a:hover{text-decoration:underline}
   document.getElementById('searchInput').addEventListener('input',function(e){
     searchTerm=e.target.value.trim().toLowerCase();shown=PAGE_SIZE;
     applyState();
+  });
+  document.getElementById('filterCity').addEventListener('change',function(e){setCity(e.target.value);});
+  document.getElementById('filterZone').addEventListener('change',function(e){currentZone=e.target.value;shown=PAGE_SIZE;applyState();});
+  document.getElementById('filterCategory').addEventListener('change',function(e){currentFilter=e.target.value;shown=PAGE_SIZE;applyState();});
+  document.getElementById('filterDelivery').addEventListener('change',function(e){currentDelivery=e.target.value;shown=PAGE_SIZE;applyState();});
+  document.getElementById('clearFilters').addEventListener('click',function(){
+    searchTerm='';document.getElementById('searchInput').value='';currentZone='all';currentFilter='all';currentDelivery='all';shown=PAGE_SIZE;applyState();
   });
   initMap(); applyState();
   // Datos en vivo Supabase (solo lectura, anon key pública + RLS)
