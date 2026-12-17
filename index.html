@@ -251,10 +251,10 @@ footer a:hover{text-decoration:underline}
 /* Detail sheet */
 .sheet-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:60; opacity:0; pointer-events:none; transition:opacity .2s}
 .sheet-backdrop.open{opacity:1; pointer-events:auto}
-.sheet{position:fixed; left:0; right:0; bottom:0; z-index:61; background:var(--surface); border-radius:22px 22px 0 0; max-height:88vh; overflow:auto; transform:translateY(105%); transition:transform .25s ease; padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:61; background:var(--surface); border-radius:22px 22px 0 0; max-height:94dvh; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; transform:translateY(105%); transition:transform .25s ease; padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
 @media(min-width:768px){ .sheet{left:50%; right:auto; width:520px; margin-left:-260px; bottom:20px; border-radius:22px; transform:translate(-0%, 20px); opacity:0; pointer-events:none} .sheet.open{transform:none; opacity:1; pointer-events:auto} }
 .sheet.open{transform:none}
-.sheet-hero{height:170px; background:linear-gradient(160deg,#1a1a1a,#2b2b2b 55%,#3d0a08); color:#fff; position:relative; display:flex; flex-direction:column; justify-content:flex-end; padding:18px}
+.sheet-hero{min-height:170px; background:linear-gradient(160deg,#1a1a1a,#2b2b2b 55%,#3d0a08); color:#fff; position:relative; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; padding:68px 18px 18px}
 .sheet-close{position:absolute; top:12px; right:12px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.16); color:#fff; font-size:20px; cursor:pointer; display:grid; place-items:center}
 .sheet-body{padding:18px}
 .sheet-body h3{margin:0; font-size:24px; letter-spacing:-.02em}
@@ -738,7 +738,7 @@ footer a:hover{text-decoration:underline}
 <aside class="sheet" id="sheet" aria-hidden="true" aria-label="Ficha del negocio">
   <div class="sheet-hero">
     <button class="sheet-back" id="sheetBack" type="button" aria-label="Volver al directorio">← Volver</button><button class="sheet-close" id="sheetClose" aria-label="Cerrar ficha">×</button>
-    <img id="sheetLogo" alt="" hidden style="max-width:240px;max-height:120px;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:14px;padding:10px;margin:34px 0 12px">
+    <img id="sheetLogo" alt="" hidden style="max-width:min(240px,70vw);max-height:110px;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:14px;padding:10px;margin:0 0 12px;align-self:flex-start">
     <div id="sheetCat" style="font-size:11px; letter-spacing:.14em; font-weight:800; text-transform:uppercase; opacity:.8">Comercios · Abarrotes · El Hujal</div>
     <div id="sheetName" style="font-size:30px; font-weight:900; letter-spacing:-.02em; line-height:1.05; margin-top:4px">Minisuper Morrocoy</div>
     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap">
@@ -1203,7 +1203,7 @@ footer a:hover{text-decoration:underline}
     document.getElementById('sheetShareLink').textContent=bizUrl(b);
     document.getElementById('shareFbBtn').href=fbShareUrl(b);
     try{var u='?n='+encodeURIComponent(bizSlug(b))+'#negocio/'+encodeURIComponent(bizSlug(b)); if(opts.fromHistory||opts.replace){history.replaceState({lynkSheet:bizSlug(b)},'',u);sheetHistoryPushed=!!opts.fromHistory;}else{history.pushState({lynkSheet:bizSlug(b)},'',u);sheetHistoryPushed=true;}}catch(e){}
-    sheet.classList.add('open'); backdrop.classList.add('open'); sheet.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+    sheet.scrollTop=0; sheet.classList.add('open'); backdrop.classList.add('open'); requestAnimationFrame(function(){sheet.scrollTop=0;}); sheet.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   }
   function hideSheet(){sheet.classList.remove('open');backdrop.classList.remove('open');sheet.setAttribute('aria-hidden','true');document.body.style.overflow='';window.scrollTo(0,sheetReturnScroll||0);}
   function closeSheet(fromHistory){
