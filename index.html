@@ -757,7 +757,6 @@ footer a:hover{text-decoration:underline}
       <span class="order-badge" id="orderBadge">Servicio pagado</span>
       <h3>Pedir a domicilio</h3>
       <p class="order-sub" id="orderSub">Elige del menú, deja tus datos y el pedido llega por <strong>WhatsApp directo al propietario</strong>. LYNK no cobra ni administra el pedido: el pago es directo con el negocio.</p>
-      <div id="orderLocked" hidden><p class="order-sub">Este negocio aparece con ficha básica gratuita. El menú con precios, el carrito y la comanda por WhatsApp se despliegan cuando el negocio activa el servicio pagado de LYNK.</p><p style="margin:14px 0 2px"><a class="btn btn-red" id="orderActivateBtn" href="https://wa.me/527551049666" target="_blank" rel="noopener">Activar Pedir a domicilio · $500/mes</a></p></div>
       <div id="menuList"></div>
       <div class="cart-box" id="cartBox" aria-live="polite"></div>
       <form class="order-form" id="orderForm" novalidate>
@@ -776,7 +775,6 @@ footer a:hover{text-decoration:underline}
         <p class="order-legal">El negocio confirma disponibilidad, costo de envío y tiempo. Total estimado sin envío salvo que se indique.</p>
       </form>
     </section>
-    <div class="note-box">Este negocio aparece hoy con ficha básica en el mapa. Con Perfil Plus, Micrositio Pro o Premium —desde $350 mensual inicial— puede sumar logo, galería, redes sociales, QR, link propio compartible y contacto directo.</div>
     <div class="sheet-actions">
       <a class="btn btn-dark" id="directionsBtn" href="#" target="_blank" rel="noopener">Cómo llegar</a>
       <a class="btn btn-red" id="sheetWa" href="https://wa.me/527551049666" target="_blank" rel="noopener">WhatsApp</a>
@@ -944,10 +942,9 @@ footer a:hover{text-decoration:underline}
     currentBiz=b; cart={};
     var mod=document.getElementById('orderModule'); if(!mod) return;
     if(!isFood(b)){mod.hidden=true;currentMenu=[];return;}
-    mod.hidden=false;
+    mod.hidden=!orderEnabled(b); if(mod.hidden){currentMenu=[];return;}
     var enabled=orderEnabled(b);
-    document.getElementById('orderBadge').textContent=enabled?'Servicio pagado activo':'Servicio pagado · no activado';
-    document.getElementById('orderLocked').hidden=enabled;
+    document.getElementById('orderBadge').textContent=enabled?'Servicio pagado activo':'Servicio pagado activo';
     document.getElementById('orderSub').hidden=!enabled;
     document.getElementById('menuList').hidden=!enabled;
     document.getElementById('cartBox').hidden=!enabled;
