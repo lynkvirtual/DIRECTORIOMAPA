@@ -738,10 +738,11 @@ footer a:hover{text-decoration:underline}
 <aside class="sheet" id="sheet" aria-hidden="true" aria-label="Ficha del negocio">
   <div class="sheet-hero">
     <button class="sheet-back" id="sheetBack" type="button" aria-label="Volver al directorio">← Volver</button><button class="sheet-close" id="sheetClose" aria-label="Cerrar ficha">×</button>
+    <img id="sheetLogo" alt="" hidden style="max-width:240px;max-height:120px;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:14px;padding:10px;margin:34px 0 12px">
     <div id="sheetCat" style="font-size:11px; letter-spacing:.14em; font-weight:800; text-transform:uppercase; opacity:.8">Comercios · Abarrotes · El Hujal</div>
     <div id="sheetName" style="font-size:30px; font-weight:900; letter-spacing:-.02em; line-height:1.05; margin-top:4px">Minisuper Morrocoy</div>
     <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap">
-      <span style="background:#fff; color:#000; font-weight:800; font-size:13px; padding:6px 10px; border-radius:999px">★ 5.0 · 1 reseña</span>
+      <span id="sheetRatingBadge" style="background:#fff; color:#000; font-weight:800; font-size:13px; padding:6px 10px; border-radius:999px">★ Sin votos aún</span>
       <span id="sheetHours" style="background:rgba(255,255,255,.16); font-weight:700; font-size:13px; padding:6px 10px; border-radius:999px">09:00 – 23:00 todos los días</span>
     </div>
   </div>
@@ -751,8 +752,20 @@ footer a:hover{text-decoration:underline}
       <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Dirección</strong><br><span id="sheetAddr">Av. Paseo de los Viveros 100, Col. El Hujal, Ixtapa-Zihuatanejo, Guerrero</span></span></div>
       <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Horario</strong><br><span id="sheetHours2">Lunes a domingo · 09:00 – 23:00</span></span></div>
       <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><span><strong>Categoría</strong><br><span id="sheetCat2">Comercios — abarrotes y artículos de primera necesidad</span></span></div>
-      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span><strong>Calificación</strong><br>5.0 — basada en 1 reseña verificada</span></div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span><strong>Calificación</strong><br><span id="sheetRatingDetail">Sin votos aún — sé el primero en votar</span></span></div>
     </div>
+    <section aria-label="Vota por este negocio" style="margin-top:18px;background:var(--surface2);border:1px solid var(--border,#e4e4e7);border-radius:16px;padding:16px">
+      <div style="font-weight:900;font-size:16px">Califica este negocio</div>
+      <div style="color:var(--ink2);font-size:13.5px;margin:2px 0 8px">Toca las estrellas para votar aquí en LYNK.</div>
+      <div id="voteStars" role="radiogroup" aria-label="Tu voto" style="display:flex;gap:4px">
+        <button type="button" data-vote="1" aria-label="1 estrella" style="font-size:34px;line-height:1;background:none;border:0;cursor:pointer;color:#d4d4d8;padding:2px">★</button>
+        <button type="button" data-vote="2" aria-label="2 estrellas" style="font-size:34px;line-height:1;background:none;border:0;cursor:pointer;color:#d4d4d8;padding:2px">★</button>
+        <button type="button" data-vote="3" aria-label="3 estrellas" style="font-size:34px;line-height:1;background:none;border:0;cursor:pointer;color:#d4d4d8;padding:2px">★</button>
+        <button type="button" data-vote="4" aria-label="4 estrellas" style="font-size:34px;line-height:1;background:none;border:0;cursor:pointer;color:#d4d4d8;padding:2px">★</button>
+        <button type="button" data-vote="5" aria-label="5 estrellas" style="font-size:34px;line-height:1;background:none;border:0;cursor:pointer;color:#d4d4d8;padding:2px">★</button>
+      </div>
+      <div id="voteMsg" style="font-size:13px;color:var(--ink2);margin-top:6px"></div>
+    </section>
     <section class="order-module" id="orderModule" hidden aria-label="Pedir a domicilio">
       <span class="order-badge" id="orderBadge">Servicio pagado</span>
       <h3>Pedir a domicilio</h3>
@@ -1163,6 +1176,18 @@ footer a:hover{text-decoration:underline}
   document.getElementById('loadMoreBtn').addEventListener('click',function(){shown+=PAGE_SIZE;applyState();});
   // Sheet
   var sheet=document.getElementById('sheet'), backdrop=document.getElementById('backdrop'), sheetReturnScroll=0, sheetHistoryPushed=false;
+  
+  // ---- Calificación con voto en el directorio ----
+  var seedReviews={};
+  function localVotes(){try{return JSON.parse(localStorage.getItem('lynk_votes')||'{}');}catch(e){return{};}}
+  function ratingOf(b){var sum=0,count=0;var s=b&&b.id?seedReviews[b.id]:null;if(s){sum+=s.sum;count+=s.count;}var v=localVotes()[bizSlug(b)];if(v){sum+=v;count+=1;}return{avg:count?sum/count:0,count:count,mine:v||0};}
+  function renderRating(b){if(!b)return;var r=ratingOf(b);var badge=document.getElementById('sheetRatingBadge');var det=document.getElementById('sheetRatingDetail');var msg=document.getElementById('voteMsg');
+    if(r.count){badge.textContent='★ '+r.avg.toFixed(1)+' · '+r.count+(r.count===1?' voto':' votos');det.textContent=r.avg.toFixed(1)+' — basada en '+r.count+(r.count===1?' voto':' votos')+' en LYNK';}
+    else{badge.textContent='★ Sin votos aún';det.textContent='Sin votos aún — sé el primero en votar';}
+    document.querySelectorAll('#voteStars [data-vote]').forEach(function(btn){btn.style.color=(+btn.getAttribute('data-vote')<=r.mine)?'#f59e0b':'#d4d4d8';});
+    msg.textContent=r.mine?('Tu voto: '+r.mine+' ★ · guardado en este dispositivo. Toca otra estrella para cambiarlo.'):'Tu voto se guarda en este dispositivo.';}
+  document.addEventListener('click',function(e){var btn=e.target.closest&&e.target.closest('[data-vote]');if(!btn||!currentBiz)return;var votes=localVotes();votes[bizSlug(currentBiz)]=+btn.getAttribute('data-vote');try{localStorage.setItem('lynk_votes',JSON.stringify(votes));}catch(err){}renderRating(currentBiz);});
+  fetch(SUPABASE_URL+'/rest/v1/reviews?select=business_id,estrellas&estado=eq.aprobada',{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}}).then(function(r){return r.json();}).then(function(rows){(rows||[]).forEach(function(row){var s=seedReviews[row.business_id]||{sum:0,count:0};s.sum+=+row.estrellas||0;s.count+=1;seedReviews[row.business_id]=s;});if(currentBiz&&sheet.classList.contains('open'))renderRating(currentBiz);}).catch(function(){});
   function openSheet(b,opts){ opts=opts||{}; if(!sheet.classList.contains('open'))sheetReturnScroll=window.scrollY||0;
     b=b||businesses[0]; if(!b) return;
     document.getElementById('sheetName').textContent=b.nombre;
@@ -1174,7 +1199,7 @@ footer a:hover{text-decoration:underline}
     document.getElementById('sheetHours').textContent=hours(b);
     document.getElementById('sheetHours2').textContent=(b.desc_corta?b.desc_corta+' · ':'')+hours(b);
     document.getElementById('directionsBtn').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(b.nombre+', '+addr(b)+', '+cityNames[citySlug(b.ciudad)]+', Guerrero');
-    renderOrder(b);
+    renderOrder(b); renderRating(b); var lg=document.getElementById('sheetLogo'); var logoSrc=b.logo||b.logo_url||''; if(logoSrc){lg.src=logoSrc;lg.alt='Logo de '+b.nombre;lg.hidden=false;}else{lg.hidden=true;lg.removeAttribute('src');}
     document.getElementById('sheetShareLink').textContent=bizUrl(b);
     document.getElementById('shareFbBtn').href=fbShareUrl(b);
     try{var u='?n='+encodeURIComponent(bizSlug(b))+'#negocio/'+encodeURIComponent(bizSlug(b)); if(opts.fromHistory||opts.replace){history.replaceState({lynkSheet:bizSlug(b)},'',u);sheetHistoryPushed=!!opts.fromHistory;}else{history.pushState({lynkSheet:bizSlug(b)},'',u);sheetHistoryPushed=true;}}catch(e){}
