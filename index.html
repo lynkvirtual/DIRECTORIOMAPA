@@ -1267,16 +1267,17 @@ body{overflow-x:clip}
     Promise.all([
       sb.from('businesses').select('*').eq('estado','activo').order('destacado',{ascending:false}),
       sb.from('categories').select('id,nombre'),
-      sb.from('menu_items').select('*')
+      sb.from('menu_items').select('*'),
+      sb.from('business_state').select('slug,estado')
     ]).then(function(res){
       if(res[0].error||!res[0].data||!res[0].data.length) return;
       var cats={}; (res[1].data||[]).forEach(function(c){cats[c.id]=c.nombre;});
       var menuRows=(res[2]&&!res[2].error&&res[2].data)?res[2].data:[];
-      businesses=res[0].data.map(function(b){ b.categoria_nombre=cats[b.categoria]||'';
+      businesses=res[0].data.map(function(b){ b.categoria_nombre=b.giro||cats[b.categoria]||'';
         var mine=menuRows.filter(function(r){return String(r.business_id||'')===String(b.id)||String(r.business_slug||r.slug||'')===String(b.slug||'');});
         if(mine.length) b.menu_items=mine;
         return fixCat(b); });
-      var _logos={};VERIFIED_16.forEach(function(x){if(x.logo)_logos[x.slug]=x.logo;});businesses.forEach(function(b){if(_logos[b.slug]&&(!b.logo||b.slug==='bar-la-profa-lazaro-cardenas'))b.logo=_logos[b.slug];});VERIFIED_16.concat([MOTORCYCLE_SPECIALIST]).forEach(function(x){ if(!businesses.some(function(b){return b.slug===x.slug;})) businesses.push(x); });
+      var _logos={};VERIFIED_16.forEach(function(x){if(x.logo)_logos[x.slug]=x.logo;});businesses.forEach(function(b){if(_logos[b.slug]&&(!b.logo||b.slug==='bar-la-profa-lazaro-cardenas'))b.logo=_logos[b.slug];});var _dbSlugs={};(res[3]&&res[3].data?res[3].data:[]).forEach(function(r){_dbSlugs[r.slug]=r.estado});VERIFIED_16.concat([MOTORCYCLE_SPECIALIST]).forEach(function(x){ if(!_dbSlugs[x.slug]&&!businesses.some(function(b){return b.slug===x.slug;})) businesses.push(x); });
       applyState();
       if(slugFromUrl()&&!sheet.classList.contains('open'))openFromUrl();
     }).catch(function(){ /* queda fallback verificado */ });

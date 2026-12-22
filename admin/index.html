@@ -1,0 +1,134 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LYNK · Panel de administración</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0b0b0d;--card:#17171b;--line:#2a2a31;--txt:#f4f4f5;--mut:#a1a1aa;--red:#e11d2e;--yel:#facc15;--grn:#22c55e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:20px;margin:0}h1 b{color:var(--yel)} .mut{color:var(--mut);font-size:13px}
+main{max-width:1180px;margin:auto;padding:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.card .n{font-size:30px;font-weight:800}.card .l{color:var(--mut);font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}input,select,textarea{background:#101014;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px}
+.bar input{flex:1;min-width:180px}button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}button.small{padding:7px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}th{color:var(--mut);font-size:12px;text-transform:uppercase}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700}.on{background:#052e16;color:#4ade80}.off{background:#3f1d1d;color:#f87171}.plan{background:#2a2405;color:var(--yel)}
+.switch{position:relative;width:46px;height:26px;appearance:none;background:#3f3f46;border-radius:99px;cursor:pointer;outline:none;transition:.2s;flex:none}
+.switch:checked{background:var(--grn)}.switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}.switch:checked::after{left:23px}
+dialog{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:16px;width:min(680px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:5px}.wide{grid-column:1/-1}
+.perm{display:flex;justify-content:space-between;align-items:center;background:#101014;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font-size:14px}
+#login{max-width:420px;margin:8vh auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+#msg{white-space:pre-wrap;font-size:14px}.err{color:#f87171}.ok{color:#4ade80}
+@media(max-width:760px){th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1><b>LYNK</b> Panel</h1><div><span class="mut" id="who"></span> <button class="ghost small" id="logout" hidden>Salir</button></div></header>
+
+<section id="login">
+ <h2 style="margin:0">Entrar</h2><p class="mut">Solo administradores autorizados. Tu contraseña nunca pasa por chat.</p>
+ <input id="email" type="email" placeholder="Correo" autocomplete="username">
+ <input id="pass" type="password" placeholder="Contraseña" autocomplete="current-password">
+ <button id="enter">Entrar al panel</button><div id="msg"></div>
+</section>
+
+<main id="app" hidden>
+ <div class="cards" id="cards"></div>
+ <div class="bar">
+  <input id="q" placeholder="Buscar negocio, zona, giro, teléfono…">
+  <select id="fcity"><option value="">Todas las ciudades</option><option value="zihuatanejo">Ixtapa-Zihuatanejo</option><option value="lazaro">Lázaro Cárdenas</option><option value="acapulco">Acapulco</option></select>
+  <select id="fstate"><option value="">Todos</option><option value="activo">Activos</option><option value="inactivo">Apagados</option><option value="borrador">Borrador</option></select>
+  <select id="fplan"><option value="">Todos los planes</option><option value="gratis">Gratis</option><option value="plus">Plus $350</option><option value="micrositio">Micrositio $450</option><option value="premium">Premium $500</option></select>
+  <button id="new">+ Nuevo anuncio</button>
+ </div>
+ <div id="msg2"></div>
+ <table><thead><tr><th>Negocio</th><th>Plan</th><th>Ciudad / Zona</th><th>Permisos</th><th>Activo</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+ <p class="mut">Apagar un anuncio lo quita del directorio público al instante. Cambiar plan y permisos no requiere tocar código.</p>
+</main>
+
+<dialog id="edit"><form method="dialog" id="form">
+ <h2 id="etitle" style="margin-top:0">Editar</h2><input type="hidden" id="e_id">
+ <div class="grid">
+  <label class="wide">Nombre *<input id="e_nombre" required></label>
+  <label>Slug (link)<input id="e_slug"></label><label>Giro<input id="e_giro"></label>
+  <label>Ciudad<select id="e_ciudad"><option value="zihuatanejo">Ixtapa-Zihuatanejo</option><option value="lazaro">Lázaro Cárdenas</option><option value="acapulco">Acapulco</option></select></label>
+  <label>Zona / colonia<input id="e_zona"></label>
+  <label class="wide">Dirección<input id="e_dir"></label>
+  <label>Teléfono<input id="e_tel"></label><label>WhatsApp<input id="e_wa"></label>
+  <label>Abre<input id="e_abre" placeholder="09:00"></label><label>Cierra<input id="e_cierra" placeholder="23:00"></label>
+  <label class="wide">Descripción corta<input id="e_desc_corta"></label>
+  <label class="wide">Descripción<textarea id="e_descripcion" rows="3"></textarea></label>
+  <label class="wide">Logo (URL)<input id="e_logo"></label>
+  <label>Plan<select id="e_plan"><option value="gratis">Alta gratuita</option><option value="plus">Perfil Plus · $350/mes</option><option value="micrositio">Micrositio Pro · $450/mes</option><option value="premium">Premium Exclusivo · $500/mes</option></select></label>
+  <label>Estado<select id="e_estado"><option value="activo">Activo</option><option value="inactivo">Apagado</option><option value="borrador">Borrador</option></select></label>
+ </div>
+ <h3>Permisos del cliente</h3><div class="grid" id="perms"></div>
+ <div class="bar" style="justify-content:flex-end"><button type="button" class="ghost" id="cancel">Cancelar</button><button type="submit" id="save">Guardar</button></div>
+ <div id="emsg"></div>
+</form></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+var sb=window.supabase.createClient('https://khwvkdzrigfenrwoxnht.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtod3ZrZHpyaWdmZW5yd294bmh0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzODY5NDEsImV4cCI6MjEwNzk2Mjk0MX0.8pHbbzlDBHKqBUP0TRcBTskNV97pFqv5WgtwviEeXEI');
+var PERMS=[['destacado','Destacado'],['domicilio','Pedidos a domicilio'],['menu_activo','Menú / comanda'],['reservas','Reservas'],['verificado','Verificado']];
+var all=[], $=function(id){return document.getElementById(id)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function planName(p){return{gratis:'Gratis',plus:'Plus $350',micrositio:'Micrositio $450',premium:'Premium $500'}[p]||p||'Gratis'}
+function cityName(c){return{zihuatanejo:'Ixtapa-Zihua',lazaro:'Lázaro Cárdenas',acapulco:'Acapulco'}[c]||c||''}
+async function load(){
+ var r=await sb.from('businesses').select('*').order('nombre');
+ if(r.error){$('msg2').innerHTML='<p class="err">Error: '+esc(r.error.message)+'</p>';return}
+ all=r.data||[]; render();
+}
+function render(){
+ var paid=all.filter(function(b){return b.plan&&b.plan!=='gratis'}).length;
+ var cards=[['Anuncios totales',all.length],['Clientes de pago',paid],['Activos',all.filter(function(b){return b.estado==='activo'}).length],
+  ['Apagados/borrador',all.filter(function(b){return b.estado!=='activo'}).length],
+  ['Ixtapa-Zihua',all.filter(function(b){return (b.ciudad||'zihuatanejo')==='zihuatanejo'}).length],
+  ['Lázaro Cárdenas',all.filter(function(b){return b.ciudad==='lazaro'}).length],
+  ['Con domicilio',all.filter(function(b){return b.domicilio}).length],['Destacados',all.filter(function(b){return b.destacado}).length]];
+ $('cards').innerHTML=cards.map(function(c){return '<div class="card"><div class="n">'+c[1]+'</div><div class="l">'+c[0]+'</div></div>'}).join('');
+ var q=$('q').value.toLowerCase(),fc=$('fcity').value,fs=$('fstate').value,fp=$('fplan').value;
+ var list=all.filter(function(b){
+   return (!fc||(b.ciudad||'zihuatanejo')===fc)&&(!fs||b.estado===fs)&&(!fp||(b.plan||'gratis')===fp)&&
+   (!q||JSON.stringify(b).toLowerCase().indexOf(q)>-1)});
+ $('rows').innerHTML=list.map(function(b){
+  var perms=PERMS.filter(function(p){return b[p[0]]}).map(function(p){return p[1]}).join(', ')||'—';
+  return '<tr><td><b>'+esc(b.nombre)+'</b><br><span class="mut">'+esc(b.giro||'')+' · '+esc(b.tel||b.wa||'')+'</span></td>'+
+  '<td><span class="pill plan">'+esc(planName(b.plan))+'</span></td><td>'+esc(cityName(b.ciudad))+'<br><span class="mut">'+esc(b.zona||'')+'</span></td>'+
+  '<td class="mut">'+esc(perms)+'</td>'+
+  '<td><input type="checkbox" class="switch" data-toggle="'+b.id+'" '+(b.estado==='activo'?'checked':'')+'></td>'+
+  '<td><button class="ghost small" data-edit="'+b.id+'">Editar</button></td></tr>'}).join('')||'<tr><td colspan="6">Sin resultados</td></tr>';
+ document.querySelectorAll('[data-toggle]').forEach(function(el){el.onchange=async function(){
+   var estado=el.checked?'activo':'inactivo';
+   var r=await sb.from('businesses').update({estado:estado,actualizado:new Date().toISOString()}).eq('id',el.dataset.toggle);
+   if(r.error){alert(r.error.message);el.checked=!el.checked}else load();};});
+ document.querySelectorAll('[data-edit]').forEach(function(el){el.onclick=function(){openEdit(all.find(function(b){return String(b.id)===el.dataset.edit}))}});
+}
+function openEdit(b){
+ b=b||{plan:'gratis',estado:'borrador',ciudad:'zihuatanejo'};
+ $('etitle').textContent=b.id?'Editar: '+b.nombre:'Nuevo anuncio'; $('e_id').value=b.id||'';
+ ['nombre','slug','giro','ciudad','zona','dir','tel','wa','abre','cierra','desc_corta','descripcion','logo','plan','estado'].forEach(function(f){$('e_'+f).value=b[f]||(f==='plan'?'gratis':f==='estado'?'borrador':f==='ciudad'?'zihuatanejo':'')});
+ $('perms').innerHTML=PERMS.map(function(p){return '<label class="perm">'+p[1]+'<input type="checkbox" class="switch" id="p_'+p[0]+'" '+(b[p[0]]?'checked':'')+'></label>'}).join('');
+ $('emsg').textContent=''; $('edit').showModal();
+}
+$('form').onsubmit=async function(e){e.preventDefault();
+ var row={};['nombre','slug','giro','ciudad','zona','dir','tel','wa','abre','cierra','desc_corta','descripcion','logo','plan','estado'].forEach(function(f){row[f]=$('e_'+f).value.trim()||null});
+ if(!row.slug)row.slug=row.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ PERMS.forEach(function(p){row[p[0]]=$('p_'+p[0]).checked}); row.actualizado=new Date().toISOString();
+ var id=$('e_id').value, r=id?await sb.from('businesses').update(row).eq('id',id):await sb.from('businesses').insert(row);
+ if(r.error){$('emsg').innerHTML='<span class="err">'+esc(r.error.message)+'</span>';return}
+ $('edit').close(); load();};
+$('cancel').onclick=function(){$('edit').close()}; $('new').onclick=function(){openEdit(null)};
+['q','fcity','fstate','fplan'].forEach(function(id){$(id).oninput=render;$(id).onchange=render});
+$('enter').onclick=async function(){
+ var r=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
+ if(r.error){$('msg').innerHTML='<span class="err">'+esc(r.error.message)+'</span>';return} check();};
+$('logout').onclick=async function(){await sb.auth.signOut();location.reload()};
+async function check(){
+ var s=await sb.auth.getSession(); if(!s.data.session)return;
+ var u=s.data.session.user, a=await sb.from('admins').select('id').eq('id',u.id);
+ if(a.error||!a.data||!a.data.length){$('msg').innerHTML='<span class="err">Tu usuario existe pero aún no está autorizado como administrador. Falta el paso final de la migración SQL.</span>';return}
+ $('login').hidden=true;$('app').hidden=false;$('logout').hidden=false;$('who').textContent=u.email; load();}
+check();
+</script></body></html>
